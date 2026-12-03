@@ -605,74 +605,46 @@
             this.seCrowdCheer(1.45, 1.15, 0.24);
         }
 
-        // フラグオープンSE：
-        // 高めのホイッスルで「か〜っと〜ばせ〜っ！（ぴーっ、ぴっぴぴ〜っ！）」→ 最後に太鼓だけで「ドン・ドン・ドン！」
+        // フラグオープンSE：シンプルに「シャ・キーン！」
         seFlagOpenCheer() {
             this.init();
             if (!this.ctx) return;
 
-            const now = this.ctx.currentTime;
+            try {
+                const t0 = this.ctx.currentTime;
 
-            // 高めのホイッスル「か〜っと〜ばせ〜っ！」（0.00s〜0.86s）
-            const whistleSegments = [
-                // 「か〜っ〜」（タメながらぐっと上げる）
-                { start: 0.00, dur: 0.34, fStart: 1950, fEnd: 2450, vol: 0.22 },
-                // 「と〜」（少し下がって受け）
-                { start: 0.36, dur: 0.14, fStart: 2250, fEnd: 2150, vol: 0.20 },
-                // 「ば」（ぴっ）
-                { start: 0.52, dur: 0.06, fStart: 2400, fEnd: 2450, vol: 0.21 },
-                // 「せ」（ぴっ）
-                { start: 0.59, dur: 0.06, fStart: 2550, fEnd: 2620, vol: 0.22 },
-                // 「〜っ！」（ぴ〜っ！と高音で伸ばして跳ね上げる）
-                { start: 0.66, dur: 0.20, fStart: 2720, fEnd: 3120, vol: 0.25 }
-            ];
+                // 「シャッ」：高域ハイパスノイズの鋭いアタック
+                this.playNoise(0.06, 0.26, 0, 'highpass', 3200, 1.2);
 
-            whistleSegments.forEach(w => {
-                try {
-                    const t0 = now + w.start;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(w.fStart, t0);
-                    osc.frequency.exponentialRampToValueAtTime(w.fEnd, t0 + w.dur);
+                // 「キーン！」：きらびやかな高音倍音スイープ
+                const osc1 = this.ctx.createOscillator();
+                const gain1 = this.ctx.createGain();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(1760, t0 + 0.04);
+                osc1.frequency.exponentialRampToValueAtTime(3520, t0 + 0.12);
+                osc1.frequency.setValueAtTime(3520, t0 + 0.12);
+                gain1.gain.setValueAtTime(0.001, t0 + 0.04);
+                gain1.gain.linearRampToValueAtTime(0.24, t0 + 0.06);
+                gain1.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
+                osc1.connect(gain1);
+                gain1.connect(this.ctx.destination);
+                osc1.start(t0 + 0.04);
+                osc1.stop(t0 + 0.36);
 
-                    gain.gain.setValueAtTime(0.001, t0);
-                    gain.gain.linearRampToValueAtTime(w.vol, t0 + Math.min(0.025, w.dur * 0.25));
-                    gain.gain.setValueAtTime(w.vol * 0.9, t0 + w.dur * 0.7);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + w.dur);
-
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(t0);
-                    osc.stop(t0 + w.dur + 0.02);
-                } catch(e) {}
-            });
-
-            // ラスト締め：ホイッスル後、太鼓だけの「ドン・ドン・ドン！」（0.94s〜1.42s）
-            const finalDrums = [
-                { start: 0.94, dur: 0.14, startFreq: 120, endFreq: 40, vol: 0.44 }, // ドン
-                { start: 1.11, dur: 0.14, startFreq: 120, endFreq: 40, vol: 0.44 }, // ドン
-                { start: 1.28, dur: 0.22, startFreq: 140, endFreq: 34, vol: 0.50 }  // ドン！
-            ];
-
-            finalDrums.forEach(d => {
-                try {
-                    const t0 = now + d.start;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(d.startFreq, t0);
-                    osc.frequency.exponentialRampToValueAtTime(d.endFreq, t0 + d.dur);
-
-                    gain.gain.setValueAtTime(d.vol, t0);
-                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + d.dur + 0.02);
-
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(t0);
-                    osc.stop(t0 + d.dur + 0.03);
-                } catch(e) {}
-            });
+                // 上乗せの倍音チャイム
+                const osc2 = this.ctx.createOscillator();
+                const gain2 = this.ctx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(2637.02, t0 + 0.05);
+                osc2.frequency.exponentialRampToValueAtTime(4186.01, t0 + 0.13);
+                gain2.gain.setValueAtTime(0.001, t0 + 0.05);
+                gain2.gain.linearRampToValueAtTime(0.16, t0 + 0.07);
+                gain2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
+                osc2.connect(gain2);
+                gain2.connect(this.ctx.destination);
+                osc2.start(t0 + 0.05);
+                osc2.stop(t0 + 0.34);
+            } catch(e) {}
         }
 
         seLightningSpark() {
@@ -1813,6 +1785,7 @@
             return this.getRankVal(attackerRank) > this.getRankVal(defenderRank);
         }
 
+        // 「AかJの2択読み合い」を軸にした心理戦CPUロジック
         chooseSmartCpuCard(unusedCards, cpuTeam) {
             if (!unusedCards || unusedCards.length === 0) return null;
             if (unusedCards.length === 1) return unusedCards[0];
@@ -1821,67 +1794,122 @@
             const hasRunner = this.bases.some(Boolean);
             const isBadFlag = this.currentCase.rawCaseNum === "CASE④";
             const effCase = this.currentCase.effectiveCaseNum;
+            const isHighStakes = (effCase === "CASE⑨" || effCase === "CASE⑧" || effCase === "CASE⑦" || (this.outs >= 2 && !isBadFlag));
 
-            const ranks = ['A', 'K', 'Q', 'J'];
-            const oppProb = {};
-            const totalUnused = unusedCards.length;
-            ranks.forEach(r => {
-                const ownCount = unusedCards.filter(c => c.rank === r).length;
-                oppProb[r] = Math.max(0.05, (ownCount + 0.5) / (totalUnused + 2));
-            });
+            const hasA = unusedCards.some(c => c.rank === 'A');
+            const hasJ = unusedCards.some(c => c.rank === 'J');
+            const hasK = unusedCards.some(c => c.rank === 'K');
+            const hasQ = unusedCards.some(c => c.rank === 'Q');
 
-            const countByRank = {};
-            unusedCards.forEach(c => { countByRank[c.rank] = (countByRank[c.rank] || 0) + 1; });
+            // プレイヤー心理：強打・勝負どころほどAを出しやすく、守備や裏をかく場面ではJ（Aキラー）が刺さる
+            // そのためCPUは「A vs J」の2択を軸に、相手がJ読みの逆張りをする場面やAを温存したい場面でK/Qを混ぜる
+            let pPlayerA = isHighStakes ? 0.44 : 0.34;
+            let pPlayerJ = isHighStakes ? 0.34 : 0.28;
+            let pPlayerK = 0.14;
+            let pPlayerQ = Math.max(0.04, 1 - (pPlayerA + pPlayerJ + pPlayerK));
 
+            // 過去のファール履歴からプレイヤーが直前に出したランクの傾向を軽く反映
+            if (this.foulPairs.length > 0) {
+                const lastPair = this.foulPairs[this.foulPairs.length - 1];
+                const lastRank = lastPair.visitor || lastPair.home;
+                if (lastRank === 'A') {
+                    pPlayerJ += 0.10;
+                    pPlayerA = Math.max(0.15, pPlayerA - 0.08);
+                } else if (lastRank === 'J') {
+                    pPlayerK += 0.10;
+                    pPlayerJ = Math.max(0.15, pPlayerJ - 0.08);
+                }
+            }
+
+            const totalP = pPlayerA + pPlayerJ + pPlayerK + pPlayerQ;
+            const oppDist = {
+                A: pPlayerA / totalP,
+                J: pPlayerJ / totalP,
+                K: pPlayerK / totalP,
+                Q: pPlayerQ / totalP
+            };
+
+            const ranks = ['A', 'J', 'K', 'Q'];
             let bestCard = unusedCards[0];
             let bestScore = -Infinity;
 
-            unusedCards.forEach(card => {
-                let winProb = 0;
-                let foulProb = oppProb[card.rank] || 0.25;
+            unusedCards.forEach((card, idx) => {
+                let expectedEv = 0;
+
                 ranks.forEach(oppR => {
-                    if (oppR !== card.rank && this.doesCardBeat(card.rank, oppR)) {
-                        winProb += (oppProb[oppR] || 0.25);
+                    const prob = oppDist[oppR];
+                    if (card.rank === oppR) {
+                        // 同値ファールは仕切り直し（手札は消耗するが決定打にならない）
+                        expectedEv += prob * (-0.15);
+                        return;
                     }
+
+                    const cardWins = this.doesCardBeat(card.rank, oppR);
+                    const isOffenseWin = isCpuOffense ? cardWins : !cardWins;
+
+                    let outcomeValue = 0;
+                    if (isCpuOffense) {
+                        if (isBadFlag) {
+                            outcomeValue = isOffenseWin ? -2.6 : 2.3;
+                        } else if (effCase === "CASE⑨") {
+                            outcomeValue = isOffenseWin ? (hasRunner ? 5.2 : 3.8) : -1.8;
+                        } else if (effCase === "CASE⑧") {
+                            outcomeValue = isOffenseWin ? 2.6 : -3.4;
+                        } else if (effCase === "CASE⑦") {
+                            outcomeValue = isOffenseWin ? 3.2 : (hasRunner ? -3.1 : -1.8);
+                        } else if (effCase === "CASE⑥" && hasRunner) {
+                            outcomeValue = isOffenseWin ? 1.7 : -1.3;
+                        } else if (effCase === "CASE⑤" && hasRunner) {
+                            outcomeValue = isOffenseWin ? 1.9 : -1.6;
+                        } else {
+                            outcomeValue = isOffenseWin ? 2.5 : -1.7;
+                        }
+                    } else {
+                        if (isBadFlag) {
+                            outcomeValue = isOffenseWin ? 2.4 : -2.6;
+                        } else if (effCase === "CASE⑨") {
+                            outcomeValue = isOffenseWin ? (hasRunner ? 4.4 : 3.1) : -3.2;
+                        } else if (effCase === "CASE⑧") {
+                            outcomeValue = isOffenseWin ? 3.5 : -2.5;
+                        } else if (effCase === "CASE⑦") {
+                            outcomeValue = isOffenseWin ? (hasRunner ? 3.3 : 2.2) : -2.6;
+                        } else {
+                            outcomeValue = isOffenseWin ? 2.4 : -1.8;
+                        }
+                    }
+
+                    expectedEv += prob * outcomeValue;
                 });
-                let loseProb = Math.max(0, 1 - winProb - foulProb);
 
-                let rarityBonus = 0;
-                if (card.rank === 'A') rarityBonus = countByRank['A'] >= 2 ? 0.6 : 1.3;
-                else if (card.rank === 'J') rarityBonus = countByRank['J'] >= 2 ? 0.4 : 0.9;
-                else if (card.rank === 'K') rarityBonus = 0.3;
-                else rarityBonus = 0.0;
-
-                let expectedUtility = 0;
-                if (isCpuOffense) {
-                    if (isBadFlag) {
-                        expectedUtility = loseProb * 2.2 - winProb * 2.5 - foulProb * 0.4;
-                    } else if (effCase === "CASE⑨") {
-                        expectedUtility = winProb * 4.5 - loseProb * 1.5 - foulProb * 0.3;
-                    } else if (effCase === "CASE⑧" || effCase === "CASE⑦") {
-                        expectedUtility = winProb * 3.0 - loseProb * 2.6 - foulProb * 0.3;
-                    } else if (effCase === "CASE⑥" && hasRunner) {
-                        expectedUtility = winProb * 1.8 - loseProb * 1.4 - foulProb * 0.2;
-                    } else {
-                        expectedUtility = winProb * 2.4 - loseProb * 1.6 - foulProb * 0.3;
-                    }
-                    if (this.outs >= 2 && !isBadFlag) expectedUtility += winProb * 1.0;
-                } else {
-                    if (isBadFlag) {
-                        expectedUtility = loseProb * 2.4 - winProb * 2.6 - foulProb * 0.3;
-                    } else if (effCase === "CASE⑨" || effCase === "CASE⑧" || effCase === "CASE⑦") {
-                        expectedUtility = winProb * 3.4 - loseProb * 2.8 - foulProb * 0.2;
-                    } else {
-                        expectedUtility = winProb * 2.3 - loseProb * 1.7 - foulProb * 0.2;
-                    }
-                    if (this.outs >= 2) expectedUtility += winProb * 0.8;
+                // A と J を2択の主軸として重み付け
+                let coreChoiceBonus = 0;
+                if (card.rank === 'J') {
+                    // 相手がAを出してくる読みでのJキラー価値
+                    coreChoiceBonus += oppDist.A * 2.4;
+                    if (!hasA) coreChoiceBonus += 0.35;
+                } else if (card.rank === 'A') {
+                    // 相手がJを出さない（またはK/Qで受ける）読みでのAの制圧力
+                    coreChoiceBonus += (1 - oppDist.J) * 1.4;
+                    if (!hasJ) coreChoiceBonus += 0.25;
+                } else if (card.rank === 'K' && (hasA || hasJ)) {
+                    // A・Jを温存しつつ、相手がJでAを待っている裏をかきたい時のみKを混ぜる
+                    coreChoiceBonus -= 0.45;
+                } else if (card.rank === 'Q' && (hasA || hasJ)) {
+                    // QはA・Jが残っている間は控えめ
+                    coreChoiceBonus -= 0.85;
                 }
 
-                const lateGameFactor = (this.inning >= 3) ? 0.35 : 0.85;
-                const score = expectedUtility - (rarityBonus * lateGameFactor) + (Math.random() * 0.35);
+                // 2枚ずつある絵札の枚数バランス（前半4枚と後半4枚のサイクル意識）
+                const sameRankRemaining = unusedCards.filter(c => c.rank === card.rank).length;
+                const conservationPenalty = (sameRankRemaining === 1 && (card.rank === 'A' || card.rank === 'J') && this.inning < 3)
+                    ? 0.45
+                    : 0;
 
-                if (score > bestScore) {
-                    bestScore = score;
+                const jitter = (Math.random() - 0.5) * 0.45;
+                const totalScore = expectedEv + coreChoiceBonus - conservationPenalty + jitter;
+
+                if (totalScore > bestScore) {
+                    bestScore = totalScore;
                     bestCard = card;
                 }
             });
