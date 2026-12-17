@@ -73,7 +73,7 @@
         @keyframes blinkSignal { from { opacity: 0.4; } to { opacity: 1; } }
         /* メインゲームコンテナ */
         #game-container {
-            width: 340px; height: 530px; background: #1a1a1a; display: none;
+            width: 340px; height: 536px; background: #1a1a1a; display: none;
             flex-direction: column; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.9); flex-shrink: 0; margin-bottom: 10px; z-index: 10; transition: background 0.3s;
         }
         #game-container.mode-day .l1 { background: linear-gradient(180deg, #1e90ff 0%, #87ceeb 100%); color: #fff; text-shadow: 1px 1px 2px #000; }
@@ -82,32 +82,33 @@
         #game-container.mode-night .l2 { background: radial-gradient(circle at center, #1b4332 0%, #081c15 100%); }
         #game-container.mode-night .l4 { background: #081c15; }
         #game-container.mode-night .l4-left, #game-container.mode-night .l4-right { background: #1b4332; border-color: #2d6a4f; }
-        .l1 { height: 52px; color: #000; display: flex; font-weight: 900; border-bottom: 2px solid #000; flex-shrink: 0; position: relative; }
+        .l1 { height: 50px; color: #000; display: flex; font-weight: 900; border-bottom: 2px solid #000; flex-shrink: 0; position: relative; }
         .team-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; position: relative; padding-top: 1px; }
         .team-box.blacks { color: #fff; background: #111; }
         #game-container.mode-night .team-box.blacks { color: #FFD700; background: #0b090a; text-shadow: 0 0 4px #000; }
         .team-box.reds { color: #fff; background: #a00; }
         #game-container.mode-night .team-box.reds { color: #FF4444; background: #370617; }
         .team-name-txt { font-size: 13px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.05; margin-bottom: 2px; }
-        .score-num { font-size: 22px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,0,0,0.4); line-height: 1.05; }
+        .score-num { font-size: 21px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,0,0,0.4); line-height: 1.05; }
         #game-container.mode-night .score-num { text-shadow: 0 0 6px rgba(255,255,255,0.8); }
         .inning-box { width: 110px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #fff; position: relative; padding: 0 5px; text-shadow: 1px 1px 2px #000; }
         .inning-txt { font-size: 13px; font-weight: 900; margin-bottom: 1px; white-space: nowrap; letter-spacing: 0.5px; }
         .out-container { display: flex; margin-top: 1px; }
         .out-ball { width: 8px; height: 8px; border-radius: 50%; background: #777; border: 1.5px solid #222; margin: 0 2px; }
         .out-ball.active { background: #f00; box-shadow: 0 0 6px #f00; }
-        .l2 { height: 205px; position: relative; display: flex; justify-content: center; align-items: center; border-bottom: 2px solid #000; flex-shrink: 0; overflow: hidden; }
+        .l2 { height: 216px; position: relative; display: flex; justify-content: center; align-items: center; border-bottom: 2px solid #000; flex-shrink: 0; overflow: hidden; }
         .base { position: absolute; width: 12px; height: 12px; background: #fff; transform: rotate(45deg); z-index: 2; border: 1px solid #333; }
         .base.active { background: #00bfff; box-shadow: 0 0 8px #00bfff, 0 0 12px #00bfff; }
-        .b-second { top: 22px; left: calc(50% - 6px); }
-        .b-third { left: 58px; top: calc(50% - 6px); }
-        .b-first { right: 58px; top: calc(50% - 6px); }
-        .game-card { width: 32px; height: 42px; border-radius: 3px; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.6); cursor: pointer; user-select: none; }
+        .b-second { top: 14px; left: calc(50% - 6px); }
+        .b-third { left: 48px; top: calc(50% - 6px); }
+        .b-first { right: 48px; top: calc(50% - 6px); }
+        /* クロスライン用カード（サイズアップ） */
+        .game-card { width: 40px; height: 52px; border-radius: 4px; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 20px; box-shadow: 0 3px 6px rgba(0,0,0,0.65); cursor: pointer; user-select: none; }
         .card-black { border: 1.5px solid #fff; background: #111; color: #FFD700; }
         .card-red { border: 1.5px solid #fff; background: #c00; color: #fff; }
         .card-hidden { border: 1.5px solid #fff; background: linear-gradient(135deg, #111 50%, #c00 50%); color: transparent; font-size: 0px; cursor: default; }
         .card-empty-slot { width: 100%; height: 100%; border: 1.5px dashed #285429; background: #1e3f20; border-radius: 3px; cursor: default; }
-        .vs { width: 38px; height: 38px; background: #ffd700; color: #000; font-size: 13px; font-weight: 900; border: 2px solid #000; border-radius: 6px; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.6); z-index: 10; user-select: none; position: absolute; top: calc(50% - 13px); left: calc(50% - 19px); }
+        .vs { width: 40px; height: 36px; background: #ffd700; color: #000; font-size: 13px; font-weight: 900; border: 2px solid #000; border-radius: 6px; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.6); z-index: 10; user-select: none; position: absolute; top: calc(50% - 18px); left: calc(50% - 20px); }
         .vs:active { transform: scale(0.95); }
         #countdown-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); color: #FFD700; font-size: 3rem; font-weight: 900; display: none; justify-content: center; align-items: center; z-index: 100; text-shadow: 0 0 10px #FF0000, 0 0 20px #FFD700; letter-spacing: 2px; }
         /* 演出用デカテキスト＆ホームランカットインオーバーレイ */
@@ -184,25 +185,33 @@
             78% { opacity: 1; transform: translateX(0) rotate(-5deg) scale(1.03); }
             100% { opacity: 0; transform: translateX(220px) rotate(-2deg) scale(1.25); }
         }
-        .pos-top-flag { position: absolute; top: calc(50% - 58px); left: calc(50% - 16px); }
-        .pos-bottom-flag { position: absolute; top: calc(50% + 28px); left: calc(50% - 16px); }
-        .pos-left-battle { position: absolute; left: calc(50% - 54px); top: calc(50% - 15px); }
-        .pos-right-battle { position: absolute; left: calc(50% + 22px); top: calc(50% - 15px); }
-        .board { position: absolute; top: 5px; width: 120px; height: 60px; border: 2px solid #ff0; border-radius: 5px; padding: 2px 3px; font-size: 11px; color: #fff; font-weight: 900; line-height: 1.3; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: left 0.15s, right 0.15s; cursor: pointer; }
+        /* クロスラインカード配置（サイズアップに合わせて間隔調整） */
+        .pos-top-flag { position: absolute; top: calc(50% - 76px); left: calc(50% - 20px); }
+        .pos-bottom-flag { position: absolute; top: calc(50% + 24px); left: calc(50% - 20px); }
+        .pos-left-battle { position: absolute; left: calc(50% - 66px); top: calc(50% - 26px); }
+        .pos-right-battle { position: absolute; left: calc(50% + 26px); top: calc(50% - 26px); }
+
+        /* フラグ・ケース表示ボード（文字サイズアップ） */
+        .board { position: absolute; top: 5px; width: 118px; height: 64px; border: 2px solid #ff0; border-radius: 5px; padding: 3px 4px; font-size: 12px; color: #fff; font-weight: 900; line-height: 1.25; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: left 0.15s, right 0.15s; cursor: pointer; }
         .board.pos-visitor { left: 4px; right: auto; }
         .board.pos-home { right: 4px; left: auto; }
         .board.bg-red { background: #c00; border-color: #FFFF00; color: #fff; }
         .board.bg-black { background: #0a0a0a; border-color: #FFD700; color: #FFD700; box-shadow: 0 0 12px rgba(255, 215, 0, 0.5); }
-        .sub-guide-board { position: absolute; bottom: 5px; width: 114px; height: 50px; border: 2px solid #00E5FF; border-radius: 5px; padding: 2px 3px; font-size: 10px; font-weight: 900; line-height: 1.25; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: left 0.15s, right 0.15s; cursor: pointer; }
+        .case-num-txt { font-size: 13px; color: #ff0; font-weight: 900; line-height: 1.15; letter-spacing: 0.3px; }
+        .case-desc-txt { font-size: 11px; color: #fff; font-weight: 900; line-height: 1.2; margin-top: 2px; }
+
+        .sub-guide-board { position: absolute; bottom: 5px; width: 112px; height: 48px; border: 2px solid #00E5FF; border-radius: 5px; padding: 2px 4px; font-size: 11px; font-weight: 900; line-height: 1.2; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: left 0.15s, right 0.15s; cursor: pointer; }
         .sub-guide-board.diag-bottom-left { left: 4px; right: auto; }
         .sub-guide-board.diag-bottom-right { right: 4px; left: auto; }
         .sub-guide-board.bg-red { background: #a00; border-color: #FFFF00; color: #fff; }
         .sub-guide-board.bg-black { background: #111; border-color: #FFD700; color: #FFD700; }
-        .timer-board { position: absolute; top: 5px; width: 114px; height: 60px; border: 2px solid #00E5FF; border-radius: 5px; background: #050b14; color: #00E5FF; font-weight: 900; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 6; box-shadow: 0 0 12px rgba(0,229,255,0.5); text-align: center; line-height: 1.3; }
+        .timer-board { position: absolute; top: 5px; width: 110px; height: 60px; border: 2px solid #00E5FF; border-radius: 5px; background: #050b14; color: #00E5FF; font-weight: 900; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 6; box-shadow: 0 0 12px rgba(0,229,255,0.5); text-align: center; line-height: 1.3; }
         .timer-board.pos-visitor { left: 4px; right: auto; }
         .timer-board.pos-home { right: 4px; left: auto; }
-        .l3 { height: 42px; background: #000; color: #ff0; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2px 6px; border-bottom: 2px solid #333; flex-shrink: 0; line-height: 1.3; letter-spacing: 0.2px; }
-        .l4 { height: 175px; background: #2e6930; display: flex; padding: 3px; gap: 3px; flex-shrink: 0; }
+
+        /* 実況エリア（文字サイズアップ＆高さ調整） */
+        .l3 { height: 50px; background: #000; color: #ff0; font-size: 13px; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3px 7px; border-bottom: 2px solid #333; flex-shrink: 0; line-height: 1.3; letter-spacing: 0.2px; }
+        .l4 { height: 170px; background: #2e6930; display: flex; padding: 3px; gap: 3px; flex-shrink: 0; }
         .l4-left, .l4-right { width: 50%; background: #1e3f20; border: 2px solid #112d12; border-radius: 5px; display: flex; flex-direction: column; padding: 3px; height: 100%; }
         .l4-right { justify-content: space-between; gap: 2px; }
         .effect-guide { height: 24px; background: #ffd700; color: #000; font-size: 10px; font-weight: 900; display: flex; justify-content: center; align-items: center; border-radius: 3px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; letter-spacing: -0.2px; }
@@ -2276,14 +2285,14 @@
             sb.style.display = 'flex';
             if (this.gameMode === 'CPU' && this.currentPhase === 'START_MOVE' && !this.isTeamLocked) {
                 if (this.myTeam === 'BLACKS') {
-                    cb.innerHTML = `VISITORルート<br>先攻 BLACKS(攻撃)`;
+                    cb.innerHTML = `<span class="case-num-txt">VISITORルート</span><span class="case-desc-txt">先攻 BLACKS(攻撃)</span>`;
                 } else {
-                    cb.innerHTML = `HOMEルート<br>後攻 REDS(守備)`;
+                    cb.innerHTML = `<span class="case-num-txt">HOMEルート</span><span class="case-desc-txt">後攻 REDS(守備)</span>`;
                 }
             } else if (this.justStartedPlayBall && this.inning === 1 && this.isTop && this.outs === 0 && !this.isFlagOpened) {
-                cb.innerHTML = `<span style="font-size:13px; color:#ff0; font-weight:900;">プレイボール！</span>`;
+                cb.innerHTML = `<span class="case-num-txt" style="font-size:15px;">プレイボール！</span>`;
             } else if (this.currentPhase === 'ROUTINE_2_SELECT' || this.currentPhase === 'ROUTINE_3_RESULT' || this.currentPhase === 'ROUTINE_3_FOUL') {
-                cb.innerHTML = `<span style="font-size:11px; color:#ff0; font-weight:900;">${this.currentCase.caseNum}</span><br><span style="font-size:9px; color:#fff; font-weight:bold;">${this.currentCase.description}</span>`;
+                cb.innerHTML = `<span class="case-num-txt">${this.currentCase.caseNum}</span><span class="case-desc-txt">${this.currentCase.description}</span>`;
             } else {
                 let activeBases = [];
                 if (this.bases[0]) activeBases.push("1塁");
@@ -2294,7 +2303,7 @@
                 let routeLabel = (this.gameMode === 'PVP')
                     ? (this.myTeam === 'BLACKS' ? 'HOMEルート' : 'VISITORルート')
                     : (this.myTeam === 'BLACKS' ? 'VISITORルート' : 'HOMEルート');
-                cb.innerHTML = `<span style="font-size:10px; color:#00E5FF; font-weight:900;">${routeLabel}</span><span style="font-size:11px;">${inningText} ${this.outs}アウト</span><span style="font-size:9.5px; color:#ff0; font-weight:900;">${runnerText}</span>`;
+                cb.innerHTML = `<span class="case-desc-txt" style="color:#00E5FF; margin-top:0;">${routeLabel}</span><span class="case-num-txt">${inningText} ${this.outs}アウト</span><span class="case-desc-txt" style="color:#ff0;">${runnerText}</span>`;
             }
             if (this.gameMode === 'CPU' && this.currentPhase === 'START_MOVE' && !this.isTeamLocked) {
                 sb.innerHTML = "チームを選び<br>VSタップして開始";
