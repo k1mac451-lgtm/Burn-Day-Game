@@ -102,7 +102,7 @@
         .b-second { top: 14px; left: calc(50% - 6px); }
         .b-third { left: 48px; top: calc(50% - 6px); }
         .b-first { right: 48px; top: calc(50% - 6px); }
-        /* クロスライン用カード（サイズアップ） */
+        /* クロスライン用カード */
         .game-card { width: 40px; height: 52px; border-radius: 4px; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 20px; box-shadow: 0 3px 6px rgba(0,0,0,0.65); cursor: pointer; user-select: none; }
         .card-black { border: 1.5px solid #fff; background: #111; color: #FFD700; }
         .card-red { border: 1.5px solid #fff; background: #c00; color: #fff; }
@@ -111,7 +111,7 @@
         .vs { width: 40px; height: 36px; background: #ffd700; color: #000; font-size: 13px; font-weight: 900; border: 2px solid #000; border-radius: 6px; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.6); z-index: 10; user-select: none; position: absolute; top: calc(50% - 18px); left: calc(50% - 20px); }
         .vs:active { transform: scale(0.95); }
         #countdown-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); color: #FFD700; font-size: 3rem; font-weight: 900; display: none; justify-content: center; align-items: center; z-index: 100; text-shadow: 0 0 10px #FF0000, 0 0 20px #FFD700; letter-spacing: 2px; }
-        /* 演出用デカテキスト＆ホームランカットインオーバーレイ */
+        /* 演出用デカテキスト＆カットインオーバーレイ */
         #action-effect-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 95; display: flex; justify-content: center; align-items: center; overflow: hidden;
@@ -142,56 +142,74 @@
             65% { left: calc(50% - 110px); opacity: 1; transform: scale(1.0) rotate(0deg); }
             100% { left: 400px; opacity: 0; transform: scale(1.2) rotate(10deg); }
         }
-        /* ホームラン派手カットイン */
-        .hr-cutin-banner {
+        /* 統一カットインバナー（HR / HIT / OUT / FOUL / CHANGE） */
+        .cutin-banner {
             position: absolute;
-            width: 140%;
-            padding: 12px 0;
-            background: linear-gradient(90deg, #b71c1c 0%, #ff1744 25%, #ffd700 50%, #ff1744 75%, #b71c1c 100%);
+            width: 142%;
+            padding: 10px 0;
             border-top: 3px solid #fff;
             border-bottom: 3px solid #fff;
-            box-shadow: 0 0 24px rgba(255, 215, 0, 0.95), 0 6px 18px rgba(0, 0, 0, 0.85);
-            transform: rotate(-8deg) scale(0.6);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             opacity: 0;
-            animation: hrCutinFlash 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: cutinFlash 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        .hr-cutin-logo {
-            font-size: 2.1rem;
+        .cutin-banner.theme-hr {
+            padding: 13px 0;
+            background: linear-gradient(90deg, #b71c1c 0%, #ff1744 25%, #ffd700 50%, #ff1744 75%, #b71c1c 100%);
+            box-shadow: 0 0 26px rgba(255, 215, 0, 0.98), 0 6px 18px rgba(0, 0, 0, 0.9);
+            animation-duration: 2.1s;
+        }
+        .cutin-banner.theme-hit {
+            background: linear-gradient(90deg, #0d47a1 0%, #00b0ff 30%, #ffd700 50%, #00b0ff 70%, #0d47a1 100%);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.9), 0 6px 16px rgba(0, 0, 0, 0.85);
+        }
+        .cutin-banner.theme-out {
+            background: linear-gradient(90deg, #212121 0%, #b71c1c 35%, #ff5252 50%, #b71c1c 65%, #212121 100%);
+            box-shadow: 0 0 18px rgba(255, 82, 82, 0.85), 0 6px 16px rgba(0, 0, 0, 0.85);
+        }
+        .cutin-banner.theme-foul {
+            background: linear-gradient(90deg, #4a148c 0%, #ff9100 30%, #ffff00 50%, #ff9100 70%, #4a148c 100%);
+            box-shadow: 0 0 22px rgba(255, 234, 0, 0.92), 0 6px 16px rgba(0, 0, 0, 0.85);
+        }
+        .cutin-banner.theme-change {
+            background: linear-gradient(90deg, #004d40 0%, #00e5ff 50%, #004d40 100%);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.8), 0 6px 14px rgba(0, 0, 0, 0.8);
+            animation-duration: 1.15s;
+        }
+        .cutin-logo {
+            font-size: 2.05rem;
             font-weight: 900;
             color: #fff;
-            text-shadow: 3px 3px 0 #000, -2px -2px 0 #d50000, 0 0 14px #ffff00;
+            text-shadow: 3px 3px 0 #000, -2px -2px 0 #000, 0 0 14px rgba(255,255,255,0.85);
             letter-spacing: 3px;
             line-height: 1.05;
         }
-        .hr-cutin-sub {
-            font-size: 0.72rem;
+        .cutin-sub {
+            font-size: 0.76rem;
             font-weight: 900;
             color: #111;
             background: #ffd700;
-            padding: 1px 8px;
+            padding: 1px 10px;
             border-radius: 3px;
             margin-top: 3px;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
         }
-        @keyframes hrCutinFlash {
-            0% { opacity: 0; transform: translateX(-180px) rotate(-14deg) scale(0.65); }
-            18% { opacity: 1; transform: translateX(0) rotate(-6deg) scale(1.12); }
+        @keyframes cutinFlash {
+            0% { opacity: 0; transform: translateX(-180px) rotate(-12deg) scale(0.68); }
+            18% { opacity: 1; transform: translateX(0) rotate(-6deg) scale(1.1); }
             35% { opacity: 1; transform: translateX(0) rotate(-5deg) scale(1.0); }
-            50% { opacity: 1; transform: translateX(0) rotate(-6deg) scale(1.06); }
-            78% { opacity: 1; transform: translateX(0) rotate(-5deg) scale(1.03); }
-            100% { opacity: 0; transform: translateX(220px) rotate(-2deg) scale(1.25); }
+            75% { opacity: 1; transform: translateX(0) rotate(-5deg) scale(1.02); }
+            100% { opacity: 0; transform: translateX(220px) rotate(-2deg) scale(1.22); }
         }
-        /* クロスラインカード配置（サイズアップに合わせて間隔調整） */
+        /* クロスラインカード配置 */
         .pos-top-flag { position: absolute; top: calc(50% - 76px); left: calc(50% - 20px); }
         .pos-bottom-flag { position: absolute; top: calc(50% + 24px); left: calc(50% - 20px); }
         .pos-left-battle { position: absolute; left: calc(50% - 66px); top: calc(50% - 26px); }
         .pos-right-battle { position: absolute; left: calc(50% + 26px); top: calc(50% - 26px); }
-
-        /* フラグ・ケース表示ボード（文字サイズアップ） */
+        /* フラグ・ケース表示ボード */
         .board { position: absolute; top: 5px; width: 118px; height: 64px; border: 2px solid #ff0; border-radius: 5px; padding: 3px 4px; font-size: 12px; color: #fff; font-weight: 900; line-height: 1.25; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: left 0.15s, right 0.15s; cursor: pointer; }
         .board.pos-visitor { left: 4px; right: auto; }
         .board.pos-home { right: 4px; left: auto; }
@@ -199,7 +217,6 @@
         .board.bg-black { background: #0a0a0a; border-color: #FFD700; color: #FFD700; box-shadow: 0 0 12px rgba(255, 215, 0, 0.5); }
         .case-num-txt { font-size: 13px; color: #ff0; font-weight: 900; line-height: 1.15; letter-spacing: 0.3px; }
         .case-desc-txt { font-size: 11px; color: #fff; font-weight: 900; line-height: 1.2; margin-top: 2px; }
-
         .sub-guide-board { position: absolute; bottom: 5px; width: 112px; height: 48px; border: 2px solid #00E5FF; border-radius: 5px; padding: 2px 4px; font-size: 11px; font-weight: 900; line-height: 1.2; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.5); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: left 0.15s, right 0.15s; cursor: pointer; }
         .sub-guide-board.diag-bottom-left { left: 4px; right: auto; }
         .sub-guide-board.diag-bottom-right { right: 4px; left: auto; }
@@ -208,8 +225,7 @@
         .timer-board { position: absolute; top: 5px; width: 110px; height: 60px; border: 2px solid #00E5FF; border-radius: 5px; background: #050b14; color: #00E5FF; font-weight: 900; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 6; box-shadow: 0 0 12px rgba(0,229,255,0.5); text-align: center; line-height: 1.3; }
         .timer-board.pos-visitor { left: 4px; right: auto; }
         .timer-board.pos-home { right: 4px; left: auto; }
-
-        /* 実況エリア（文字サイズアップ＆高さ調整） */
+        /* 実況エリア */
         .l3 { height: 50px; background: #000; color: #ff0; font-size: 13px; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3px 7px; border-bottom: 2px solid #333; flex-shrink: 0; line-height: 1.3; letter-spacing: 0.2px; }
         .l4 { height: 170px; background: #2e6930; display: flex; padding: 3px; gap: 3px; flex-shrink: 0; }
         .l4-left, .l4-right { width: 50%; background: #1e3f20; border: 2px solid #112d12; border-radius: 5px; display: flex; flex-direction: column; padding: 3px; height: 100%; }
@@ -336,11 +352,8 @@
         <div class="l2">
             <div id="countdown-overlay">3</div>
             <div id="action-effect-overlay"></div>
-            <!-- メイン掲示板 -->
             <div class="board pos-home bg-red" id="case-box" onclick="gameLoop.onBoardOrFlagTapped()">HOMEルート<br>後攻 REDS(守備)</div>
-            <!-- サブボード -->
             <div class="sub-guide-board diag-bottom-left bg-red" id="sub-guide-box" onclick="gameLoop.onBoardOrFlagTapped()">チームを選び<br>VSタップして開始</div>
-            <!-- タイマーボード（通信モード専用） -->
             <div class="timer-board pos-visitor" id="timer-board-el" style="display:none;">
                 <span style="font-size:9px;" id="timer-lbl">TIMING</span>
                 <span style="font-size:16px;" id="timer-val">30s</span>
@@ -364,7 +377,13 @@
     </div>
     <script>
     class SoundManager {
-        constructor() { this.ctx = null; }
+        constructor() {
+            this.ctx = null;
+            this.bgmTimer = null;
+            this.bgmStep = 0;
+            this.currentBgmTeam = null;
+            this.bgmDuckUntil = 0;
+        }
         init() {
             try {
                 if (!this.ctx) {
@@ -417,6 +436,66 @@
                 noise.stop(start + duration + 0.02);
             } catch(e) {}
         }
+        /* 攻撃BGMダッキング（ファンファーレ・SE中は音量を下げる） */
+        duckBgm(sec = 2.2) {
+            this.bgmDuckUntil = Date.now() + sec * 1000;
+        }
+        /* ① REDS応援曲 / ② BLACKS応援曲 */
+        startAttackBgm(team) {
+            this.init();
+            if (this.currentBgmTeam === team && this.bgmTimer) return;
+            this.stopAttackBgm();
+            this.currentBgmTeam = team;
+            this.bgmStep = 0;
+
+            const redsLead = [523.25, 0, 659.25, 783.99, 880.00, 0, 783.99, 659.25, 587.33, 0, 659.25, 783.99, 659.25, 587.33, 523.25, 0];
+            const redsBass = [130.81, 0, 196.00, 0, 146.83, 0, 220.00, 0, 146.83, 0, 196.00, 0, 130.81, 0, 196.00, 0];
+
+            const blacksLead = [440.00, 0, 440.00, 523.25, 587.33, 0, 523.25, 440.00, 392.00, 0, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00];
+            const blacksBass = [110.00, 110.00, 0, 110.00, 146.83, 146.83, 0, 146.83, 98.00, 98.00, 0, 98.00, 130.81, 0, 110.00, 0];
+
+            const tempoMs = 195;
+            this.bgmTimer = setInterval(() => {
+                if (!this.ctx || this.ctx.state !== 'running') return;
+                if (Date.now() < this.bgmDuckUntil) return;
+                const idx = this.bgmStep % 16;
+                if (team === 'REDS') {
+                    const n = redsLead[idx];
+                    const b = redsBass[idx];
+                    if (n > 0) this.playTone(n, 0.13, 'square', 0.032);
+                    if (b > 0) this.playTone(b, 0.16, 'triangle', 0.045);
+                    if (idx % 4 === 2) this.playNoise(0.04, 0.025, 0, 'highpass', 3800, 1.0);
+                } else {
+                    const n = blacksLead[idx];
+                    const b = blacksBass[idx];
+                    if (n > 0) this.playTone(n, 0.15, 'sawtooth', 0.026);
+                    if (b > 0) this.playTone(b, 0.17, 'square', 0.032);
+                    if (idx % 4 === 0) this.playTone(62, 0.08, 'sine', 0.05);
+                }
+                this.bgmStep++;
+            }, tempoMs);
+        }
+        stopAttackBgm() {
+            if (this.bgmTimer) {
+                clearInterval(this.bgmTimer);
+                this.bgmTimer = null;
+            }
+            this.currentBgmTeam = null;
+        }
+        /* ③ イニングチェンジ用ショートキャッチSE */
+        seInningChangeCatch() {
+            this.init();
+            this.duckBgm(1.3);
+            const notes = [
+                { f: 523.25, d: 0.07, t: 0.00, type: 'square', v: 0.15 },
+                { f: 659.25, d: 0.07, t: 0.07, type: 'square', v: 0.15 },
+                { f: 783.99, d: 0.07, t: 0.14, type: 'square', v: 0.16 },
+                { f: 1046.50, d: 0.18, t: 0.21, type: 'triangle', v: 0.20 },
+                { f: 1567.98, d: 0.24, t: 0.32, type: 'sine', v: 0.12 }
+            ];
+            notes.forEach(n => this.playTone(n.f, n.d, n.type, n.v, n.t));
+            this.playNoise(0.18, 0.08, 0.24, 'highpass', 4500, 1.0);
+        }
         seCrowdCheer(delaySec = 0.42, duration = 0.85, vol = 0.18) {
             this.init();
             if (!this.ctx) return;
@@ -433,21 +512,15 @@
                 wGain.gain.linearRampToValueAtTime(Math.min(0.16, vol * 0.85), whistleStart + 0.03);
                 wGain.gain.setValueAtTime(Math.min(0.14, vol * 0.75), whistleStart + 0.18);
                 wGain.gain.exponentialRampToValueAtTime(0.0001, whistleStart + 0.30);
-                wOsc.connect(wGain);
-                wGain.connect(this.ctx.destination);
-                wOsc.start(whistleStart);
-                wOsc.stop(whistleStart + 0.32);
+                wOsc.connect(wGain); wGain.connect(this.ctx.destination);
+                wOsc.start(whistleStart); wOsc.stop(whistleStart + 0.32);
             } catch(e) {}
             const piroNotes = [
-                { f: 1850, d: 0.05, t: 0.16 },
-                { f: 2220, d: 0.05, t: 0.21 },
-                { f: 2640, d: 0.06, t: 0.26 },
-                { f: 2050, d: 0.05, t: 0.34 },
+                { f: 1850, d: 0.05, t: 0.16 }, { f: 2220, d: 0.05, t: 0.21 },
+                { f: 2640, d: 0.06, t: 0.26 }, { f: 2050, d: 0.05, t: 0.34 },
                 { f: 2480, d: 0.07, t: 0.39 }
             ];
-            piroNotes.forEach(p => {
-                this.playTone(p.f, p.d, 'triangle', Math.min(0.08, vol * 0.42), delaySec + p.t);
-            });
+            piroNotes.forEach(p => this.playTone(p.f, p.d, 'triangle', Math.min(0.08, vol * 0.42), delaySec + p.t));
         }
         sePitchSound(delaySec = 0) {
             this.init();
@@ -519,37 +592,50 @@
             });
         }
         seStandardPitchHitCheer(power = 1.0) {
+            this.duckBgm(1.1);
             this.sePitchSound(0);
             this.seHitImpact(0.20, power);
             this.seCrowdCheer(0.38, 0.80, 0.19);
         }
         seNoRunnerDefenseOut() {
+            this.duckBgm(1.0);
             this.sePitchSound(0);
             this.seMittSnap(0.20);
             this.seCrowdCheer(0.36, 0.75, 0.20);
         }
         seRunnerCase5Or6() {
+            this.duckBgm(1.1);
             this.sePitchSound(0);
             this.seDashSteps(0.20);
             this.seCrowdCheer(0.58, 0.80, 0.19);
         }
+        /* ④ ホームランBGM寄りファンファーレSE */
         seHomerunFanfare() {
             this.init();
+            this.duckBgm(3.2);
             this.sePitchSound(0);
-            this.seHitImpact(0.18, 1.35);
-            const step1Start = 0.36;
-            this.playTone(523.25, 0.09, 'square', 0.20, step1Start);
-            this.playTone(659.25, 0.09, 'square', 0.20, step1Start + 0.09);
-            this.playTone(783.99, 0.22, 'square', 0.22, step1Start + 0.18);
-            const step2Start = 0.82;
-            this.playTone(587.33, 0.09, 'square', 0.22, step2Start);
-            this.playTone(739.99, 0.09, 'square', 0.22, step2Start + 0.09);
-            this.playTone(880.00, 0.24, 'square', 0.24, step2Start + 0.18);
-            const step3Start = 1.30;
-            this.playTone(659.25, 0.09, 'square', 0.24, step3Start);
-            this.playTone(830.61, 0.09, 'square', 0.24, step3Start + 0.09);
-            this.playTone(1046.50, 0.75, 'square', 0.27, step3Start + 0.18);
-            this.seCrowdCheer(1.45, 1.15, 0.24);
+            this.seHitImpact(0.18, 1.4);
+            const fanfare = [
+                // 1小節目（C major brass + bass）
+                { f: 523.25, d: 0.11, t: 0.36, type: 'sawtooth', v: 0.14 },
+                { f: 659.25, d: 0.11, t: 0.48, type: 'sawtooth', v: 0.14 },
+                { f: 783.99, d: 0.24, t: 0.60, type: 'sawtooth', v: 0.16 },
+                { f: 130.81, d: 0.44, t: 0.36, type: 'triangle', v: 0.18 },
+                // 2小節目（G7 / Dm brass）
+                { f: 587.33, d: 0.11, t: 0.90, type: 'sawtooth', v: 0.15 },
+                { f: 739.99, d: 0.11, t: 1.02, type: 'sawtooth', v: 0.15 },
+                { f: 880.00, d: 0.26, t: 1.14, type: 'sawtooth', v: 0.17 },
+                { f: 146.83, d: 0.46, t: 0.90, type: 'triangle', v: 0.18 },
+                // 3〜4小節目（高揚のファンファーレ〜C5フィナーレ）
+                { f: 783.99, d: 0.10, t: 1.46, type: 'square', v: 0.14 },
+                { f: 880.00, d: 0.10, t: 1.57, type: 'square', v: 0.14 },
+                { f: 987.77, d: 0.10, t: 1.68, type: 'square', v: 0.15 },
+                { f: 1046.50, d: 0.72, t: 1.80, type: 'sawtooth', v: 0.18 },
+                { f: 523.25, d: 0.72, t: 1.80, type: 'square', v: 0.12 },
+                { f: 130.81, d: 0.72, t: 1.80, type: 'triangle', v: 0.20 }
+            ];
+            fanfare.forEach(n => this.playTone(n.f, n.d, n.type, n.v, n.t));
+            this.seCrowdCheer(1.65, 1.35, 0.25);
         }
         seFlagOpenCheer() {
             this.init();
@@ -562,43 +648,11 @@
                 osc1.type = 'triangle';
                 osc1.frequency.setValueAtTime(1760, t0 + 0.04);
                 osc1.frequency.exponentialRampToValueAtTime(3520, t0 + 0.12);
-                osc1.frequency.setValueAtTime(3520, t0 + 0.12);
                 gain1.gain.setValueAtTime(0.001, t0 + 0.04);
                 gain1.gain.linearRampToValueAtTime(0.24, t0 + 0.06);
                 gain1.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.34);
-                osc1.connect(gain1);
-                gain1.connect(this.ctx.destination);
-                osc1.start(t0 + 0.04);
-                osc1.stop(t0 + 0.36);
-                const osc2 = this.ctx.createOscillator();
-                const gain2 = this.ctx.createGain();
-                osc2.type = 'sine';
-                osc2.frequency.setValueAtTime(2637.02, t0 + 0.05);
-                osc2.frequency.exponentialRampToValueAtTime(4186.01, t0 + 0.13);
-                gain2.gain.setValueAtTime(0.001, t0 + 0.05);
-                gain2.gain.linearRampToValueAtTime(0.16, t0 + 0.07);
-                gain2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
-                osc2.connect(gain2);
-                gain2.connect(this.ctx.destination);
-                osc2.start(t0 + 0.05);
-                osc2.stop(t0 + 0.34);
-            } catch(e) {}
-        }
-        seLightningSpark() {
-            this.init();
-            if (!this.ctx) return;
-            try {
-                let t = this.ctx.currentTime;
-                let osc = this.ctx.createOscillator();
-                let gain = this.ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(1800, t);
-                osc.frequency.exponentialRampToValueAtTime(120, t + 0.2);
-                gain.gain.setValueAtTime(0.25, t);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-                osc.connect(gain); gain.connect(this.ctx.destination);
-                osc.start(t); osc.stop(t + 0.22);
-                this.playNoise(0.15, 0.22);
+                osc1.connect(gain1); gain1.connect(this.ctx.destination);
+                osc1.start(t0 + 0.04); osc1.stop(t0 + 0.36);
             } catch(e) {}
         }
         playGameStartHitAndCheers() {
@@ -637,6 +691,7 @@
             notes.forEach((f, idx) => setTimeout(() => this.playTone(f, idx === 3 ? 0.45 : 0.12, 'square', 0.18), idx * 130));
         }
         playGameSetFanfare() {
+            this.stopAttackBgm();
             this.init();
             let notes = [783.99, 659.25, 523.25, 392.00, 523.25, 659.25, 783.99];
             notes.forEach((f, idx) => setTimeout(() => this.playTone(f, idx === 6 ? 0.7 : 0.16, 'square', 0.18), idx * 140));
@@ -653,6 +708,7 @@
             setTimeout(() => this.playTone(190, 0.1, 'triangle', 0.18), 50);
         }
         seUmpireFoul() {
+            this.duckBgm(1.1);
             this.playTone(493.88, 0.12, 'sawtooth', 0.22);
             setTimeout(() => this.playTone(739.99, 0.24, 'sawtooth', 0.25), 120);
         }
@@ -661,8 +717,7 @@
             setTimeout(() => this.playTone(1046.50, 0.3, 'triangle', 0.3), 150);
         }
         seChange() {
-            let notes = [261.63, 329.63, 392.00, 523.25, 659.25];
-            notes.forEach((f, idx) => setTimeout(() => this.playTone(f, 0.15, 'sawtooth', 0.22), idx * 100));
+            this.seInningChangeCatch();
         }
     }
     const snd = new SoundManager();
@@ -700,19 +755,14 @@
                 const timeoutId = setTimeout(() => controller.abort(), 6000);
                 try {
                     const res = await fetch(`${this.serverUrl}/`, {
-                        method: 'GET',
-                        mode: 'cors',
-                        cache: 'no-store',
-                        signal: controller.signal
+                        method: 'GET', mode: 'cors', cache: 'no-store', signal: controller.signal
                     });
                     clearTimeout(timeoutId);
                     if (res.ok || res.status === 404 || res.status === 426) {
                         this.serverAwake = true;
                         return true;
                     }
-                } catch (e) {
-                    clearTimeout(timeoutId);
-                }
+                } catch (e) { clearTimeout(timeoutId); }
                 await new Promise(resolve => setTimeout(resolve, 2500));
             }
             return false;
@@ -726,10 +776,7 @@
             this.isConnected = false;
             this.retryCount = 0;
             this.lastProcessedMsgId = null;
-            if (this.retryTimer) {
-                clearTimeout(this.retryTimer);
-                this.retryTimer = null;
-            }
+            if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
             if (window.BroadcastChannel) {
                 if (this.channel) this.channel.close();
                 this.channel = new BroadcastChannel('black_dome_room_' + roomId);
@@ -771,16 +818,8 @@
                 ? `${this.roomId}-host`
                 : `${this.roomId}-guest-${Math.random().toString(36).substring(2, 6)}`;
             const peerConfig = {
-                host: this.serverHost,
-                port: 443,
-                path: '/',
-                secure: true,
-                config: {
-                    iceServers: [
-                        { urls: 'stun:stun.l.google.com:19302' },
-                        { urls: 'stun:stun1.l.google.com:19302' }
-                    ]
-                }
+                host: this.serverHost, port: 443, path: '/', secure: true,
+                config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
             };
             try {
                 this.peer = new window.Peer(peerId, peerConfig);
@@ -788,17 +827,11 @@
                     this.retryCount = 0;
                     this.serverAwake = true;
                     appManager.updateNetworkSignalUI(this.isConnected, 25);
-                    if (this.role === 'GUEST') {
-                        this.connectToHostPeer();
-                    }
+                    if (this.role === 'GUEST') this.connectToHostPeer();
                 });
-                this.peer.on('connection', (incomingConn) => {
-                    this.bindDataConnection(incomingConn);
-                });
+                this.peer.on('connection', (incomingConn) => this.bindDataConnection(incomingConn));
                 this.peer.on('disconnected', () => {
-                    if (!this.manualClose) {
-                        this.scheduleReconnect('Peerサーバーから切断されました。再接続します...');
-                    }
+                    if (!this.manualClose) this.scheduleReconnect('Peerサーバーから切断されました。再接続します...');
                 });
                 this.peer.on('error', (err) => {
                     if (this.manualClose) return;
@@ -806,19 +839,14 @@
                         this.scheduleReconnect(`接続再試行中 (${this.retryCount + 1}/${this.maxRetries})...`);
                     }
                 });
-            } catch(e) {
-                this.scheduleReconnect('Peer初期化リトライ中...');
-            }
+            } catch(e) { this.scheduleReconnect('Peer初期化リトライ中...'); }
         }
         connectToHostPeer() {
             if (!this.peer || this.peer.destroyed || this.manualClose) return;
-            const hostPeerId = `${this.roomId}-host`;
             try {
-                const conn = this.peer.connect(hostPeerId, { reliable: true });
+                const conn = this.peer.connect(`${this.roomId}-host`, { reliable: true });
                 this.bindDataConnection(conn);
-            } catch(e) {
-                this.scheduleReconnect('ホストへの再接続を待機中...');
-            }
+            } catch(e) { this.scheduleReconnect('ホストへの再接続を待機中...'); }
         }
         bindDataConnection(conn) {
             if (!conn) return;
@@ -827,23 +855,17 @@
                 this.isConnected = true;
                 this.retryCount = 0;
                 appManager.updateNetworkSignalUI(true, 18);
-                if (this.role === 'GUEST') {
-                    this.send({ type: 'JOIN', team: this.myTeam });
-                }
+                if (this.role === 'GUEST') this.send({ type: 'JOIN', team: this.myTeam });
             });
             conn.on('data', (data) => {
                 if (!data || data.senderRole === this.role) return;
                 this.receiveIncomingMessage(data);
             });
             conn.on('close', () => {
-                if (!this.manualClose) {
-                    this.scheduleReconnect('通信経路が閉じたため再接続を試行します...');
-                }
+                if (!this.manualClose) this.scheduleReconnect('通信経路が閉じたため再接続を試行します...');
             });
             conn.on('error', () => {
-                if (!this.manualClose) {
-                    this.scheduleReconnect('通信エラー発生。再接続をリトライします...');
-                }
+                if (!this.manualClose) this.scheduleReconnect('通信エラー発生。再接続をリトライします...');
             });
         }
         scheduleReconnect(statusText) {
@@ -855,21 +877,15 @@
             this.retryCount++;
             const delayMs = Math.min(8000, 1200 * this.retryCount);
             appManager.updateNetworkSignalUI(false, 0);
-            if (statusText) {
-                appManager.setLobbyStatus(`🔄 ${statusText}`);
-            }
+            if (statusText) appManager.setLobbyStatus(`🔄 ${statusText}`);
             this.retryTimer = setTimeout(async () => {
                 this.retryTimer = null;
                 if (this.manualClose) return;
                 await this.wakeUpServer((msg) => appManager.setLobbyStatus(`⏳ ${msg}`));
                 if (this.manualClose) return;
-                if (!this.peer || this.peer.destroyed) {
-                    this.connectPeer();
-                } else if (this.peer.disconnected) {
-                    try { this.peer.reconnect(); } catch(e) { this.connectPeer(); }
-                } else if (this.role === 'GUEST') {
-                    this.connectToHostPeer();
-                }
+                if (!this.peer || this.peer.destroyed) this.connectPeer();
+                else if (this.peer.disconnected) { try { this.peer.reconnect(); } catch(e) { this.connectPeer(); } }
+                else if (this.role === 'GUEST') this.connectToHostPeer();
             }, delayMs);
         }
         receiveIncomingMessage(data) {
@@ -882,13 +898,10 @@
                 return;
             }
             if (data.type === 'PONG') {
-                let latency = Math.max(1, Date.now() - data.timestamp);
-                appManager.updateNetworkSignalUI(true, latency);
+                appManager.updateNetworkSignalUI(true, Math.max(1, Date.now() - data.timestamp));
                 return;
             }
-            if (typeof this.onDataCallback === 'function') {
-                this.onDataCallback(data);
-            }
+            if (typeof this.onDataCallback === 'function') this.onDataCallback(data);
         }
         send(data) {
             if (!this.roomId) return;
@@ -897,32 +910,17 @@
                 timestamp: Date.now(),
                 msgId: Math.random().toString(36).substring(2, 10)
             });
-            if (this.conn && this.conn.open) {
-                try { this.conn.send(payload); } catch(e) {}
-            }
-            if (this.channel) {
-                try { this.channel.postMessage(payload); } catch(e) {}
-            }
-            try {
-                localStorage.setItem('bd_net_' + this.roomId, JSON.stringify(payload));
-            } catch(e) {}
+            if (this.conn && this.conn.open) { try { this.conn.send(payload); } catch(e) {} }
+            if (this.channel) { try { this.channel.postMessage(payload); } catch(e) {} }
+            try { localStorage.setItem('bd_net_' + this.roomId, JSON.stringify(payload)); } catch(e) {}
         }
         close() {
             this.manualClose = true;
             if (this.pingTimer) { clearInterval(this.pingTimer); this.pingTimer = null; }
             if (this.retryTimer) { clearTimeout(this.retryTimer); this.retryTimer = null; }
-            if (this.conn) {
-                try { this.conn.close(); } catch(e) {}
-                this.conn = null;
-            }
-            if (this.peer && !this.peer.destroyed) {
-                try { this.peer.destroy(); } catch(e) {}
-                this.peer = null;
-            }
-            if (this.channel) {
-                try { this.channel.close(); } catch(e) {}
-                this.channel = null;
-            }
+            if (this.conn) { try { this.conn.close(); } catch(e) {} this.conn = null; }
+            if (this.peer && !this.peer.destroyed) { try { this.peer.destroy(); } catch(e) {} this.peer = null; }
+            if (this.channel) { try { this.channel.close(); } catch(e) {} this.channel = null; }
             this.isConnected = false;
         }
     }
@@ -931,6 +929,7 @@
         constructor() {
             this.gameMode = 'CPU';
             this.pvpSubMode = 'ONLINE';
+            this.pvpGameStarted = false;
             this.net = new NetworkManager();
             this.currentPhase = 'START_MOVE';
             this.isTeamLocked = false;
@@ -956,36 +955,22 @@
             this.netRole = 'HOST';
             this.handsData = {
                 BLACKS: [
-                    { id: 0, rank: 'A', color: 'black', used: false },
-                    { id: 1, rank: 'K', color: 'black', used: false },
-                    { id: 2, rank: 'Q', color: 'black', used: false },
-                    { id: 3, rank: 'J', color: 'black', used: false },
-                    { id: 4, rank: 'A', color: 'black', used: false },
-                    { id: 5, rank: 'K', color: 'black', used: false },
-                    { id: 6, rank: 'Q', color: 'black', used: false },
-                    { id: 7, rank: 'J', color: 'black', used: false }
+                    { id: 0, rank: 'A', color: 'black', used: false }, { id: 1, rank: 'K', color: 'black', used: false },
+                    { id: 2, rank: 'Q', color: 'black', used: false }, { id: 3, rank: 'J', color: 'black', used: false },
+                    { id: 4, rank: 'A', color: 'black', used: false }, { id: 5, rank: 'K', color: 'black', used: false },
+                    { id: 6, rank: 'Q', color: 'black', used: false }, { id: 7, rank: 'J', color: 'black', used: false }
                 ],
                 REDS: [
-                    { id: 0, rank: 'A', color: 'red', used: false },
-                    { id: 1, rank: 'K', color: 'red', used: false },
-                    { id: 2, rank: 'Q', color: 'red', used: false },
-                    { id: 3, rank: 'J', color: 'red', used: false },
-                    { id: 4, rank: 'A', color: 'red', used: false },
-                    { id: 5, rank: 'K', color: 'red', used: false },
-                    { id: 6, rank: 'Q', color: 'red', used: false },
-                    { id: 7, rank: 'J', color: 'red', used: false }
+                    { id: 0, rank: 'A', color: 'red', used: false }, { id: 1, rank: 'K', color: 'red', used: false },
+                    { id: 2, rank: 'Q', color: 'red', used: false }, { id: 3, rank: 'J', color: 'red', used: false },
+                    { id: 4, rank: 'A', color: 'red', used: false }, { id: 5, rank: 'K', color: 'red', used: false },
+                    { id: 6, rank: 'Q', color: 'red', used: false }, { id: 7, rank: 'J', color: 'red', used: false }
                 ]
             };
             this.lastBattleOutcome = {
-                cardWinnerRole: 'visitor',
-                isOffenseCardWinner: false,
-                actionType: 'OUT_1',
-                isHit: false,
-                isHomerun: false,
-                isError: false,
-                hadRunnerBefore: false,
-                rawCaseNum: 'CASE⑨',
-                effectiveCaseNum: 'CASE⑨'
+                cardWinnerRole: 'visitor', isOffenseCardWinner: false, actionType: 'OUT_1',
+                isHit: false, isHomerun: false, isError: false, hadRunnerBefore: false,
+                rawCaseNum: 'CASE⑨', effectiveCaseNum: 'CASE⑨'
             };
             this.turnTimer = null;
             this.timeLeft = 30;
@@ -996,10 +981,16 @@
             this.stats = { hits: { visitor: 0, home: 0 }, errors: { visitor: 0, home: 0 }, homeRuns: { visitor: 0, home: 0 } };
         }
         getTeamLabelByRole(role) {
-            if (this.gameMode === 'PVP') {
-                return role === 'visitor' ? 'REDS' : 'BLACKS';
-            }
+            if (this.gameMode === 'PVP') return role === 'visitor' ? 'REDS' : 'BLACKS';
             return role === 'visitor' ? 'BLACKS' : 'REDS';
+        }
+        syncAttackBgmForCurrentHalf() {
+            if (this.gameEnded) {
+                snd.stopAttackBgm();
+                return;
+            }
+            const offenseTeam = this.getTeamLabelByRole(this.getOffenseRole());
+            snd.startAttackBgm(offenseTeam);
         }
         getSituationContext(runsScored = 0) {
             const offenseRole = this.getOffenseRole();
@@ -1013,80 +1004,46 @@
                 const leaderRole = this.scores.visitor > this.scores.home ? 'visitor' : 'home';
                 const leaderName = this.getTeamLabelByRole(leaderRole);
                 const offenseTrailing = (leaderRole !== offenseRole);
-                if (offenseTrailing && isBottomFinal && diffBefore <= 3) {
-                    situationTag = `逆転サヨナラの好機（${leaderName} ${diffBefore}点リード）`;
-                } else if (offenseTrailing && diffBefore <= 2) {
-                    situationTag = `${offenseName}が${diffBefore}点差を追う反撃の場面`;
-                } else if (offenseTrailing) {
-                    situationTag = `${leaderName}が${diffBefore}点リード、${offenseName}は点差を詰める展開`;
-                } else {
-                    situationTag = `${offenseName}が${diffBefore}点リードで追加点を狙う場面`;
-                }
+                if (offenseTrailing && isBottomFinal && diffBefore <= 3) situationTag = `逆転サヨナラの好機（${leaderName} ${diffBefore}点リード）`;
+                else if (offenseTrailing && diffBefore <= 2) situationTag = `${offenseName}が${diffBefore}点差を追う反撃の場面`;
+                else if (offenseTrailing) situationTag = `${leaderName}が${diffBefore}点リード、${offenseName}は点差を詰める展開`;
+                else situationTag = `${offenseName}が${diffBefore}点リードで追加点を狙う場面`;
             }
             return { offenseName, situationTag, runsScored };
         }
         buildLiveCommentary(actionType, outInfo, runsScored = 0) {
             const ctx = this.getSituationContext(runsScored);
             const inningLabel = `${this.inning}回${this.isTop ? '表' : '裏'}`;
-            const { offenseName, defenseName, situationTag } = {
-                offenseName: ctx.offenseName,
-                defenseName: this.getTeamLabelByRole(this.getDefenseRole()),
-                situationTag: ctx.situationTag
-            };
+            const offenseName = ctx.offenseName;
+            const defenseName = this.getTeamLabelByRole(this.getDefenseRole());
+            const situationTag = ctx.situationTag;
             if (actionType === 'HOMERUN') {
                 return runsScored >= 2
                     ? `${inningLabel}、${offenseName}の打球がスタンドへ一直線。${runsScored}ランで${situationTag}を一気に引き寄せます。`
                     : `${inningLabel}、${offenseName}の一発が飛び出しました。${situationTag}で大きな先制・追加点となります。`;
             }
-            if (actionType === 'HIT_3B') {
-                return `${inningLabel}、${offenseName}が右中間を破る三塁打。${runsScored > 0 ? `${runsScored}点を返し、` : ''}好機を広げます。`;
-            }
-            if (actionType === 'HIT_2B') {
-                return `${inningLabel}、${offenseName}が外野の頭を超える二塁打。${runsScored > 0 ? `${runsScored}点が生まれ、` : ''}得点圏に走者を進めます。`;
-            }
-            if (actionType === 'HIT_1B') {
-                return `${inningLabel}、${offenseName}がセンター前へ運びます。${runsScored > 0 ? `${runsScored}点を奪い、` : ''}${situationTag}で食らいつきます。`;
-            }
-            if (actionType === 'RUNNER_ADVANCE_ONLY') {
-                return `${inningLabel}、${offenseName}が走塁で揺さぶりをかけます。${runsScored > 0 ? `生還で${runsScored}点、` : ''}走者が次の塁を陥れました。`;
-            }
-            if (actionType === 'RUNNER_CAUGHT_OUT') {
-                return `${inningLabel}、${defenseName}バッテリーが冷静な連携で走者を刺しました。${situationTag}で流れを渡しません。`;
-            }
-            if (actionType === 'SACRIFICE_BUNT_ADVANCE') {
-                return `${inningLabel}、${offenseName}が送りバントを決めました。${runsScored > 0 ? `三塁走者が生還して${runsScored}点、` : ''}確実に走者を進めます。`;
-            }
-            if (actionType === 'BAD_FLAG_OFFENSE_WIN_OUT') {
-                return `${inningLabel}、${offenseName}が読み勝ったものの${defenseName}の守備網に阻まれます。${situationTag}、惜しいアウトとなりました。`;
-            }
-            if (actionType === 'BAD_FLAG_DEFENSE_WIN_HIT') {
-                return `${inningLabel}、${defenseName}が狙い澄ました一球も${offenseName}がしぶとく弾き返します。${runsScored > 0 ? `${runsScored}点を追加、` : ''}勝負は分かりません。`;
-            }
-            if (actionType === 'DOUBLE_PLAY_2OUT') {
-                return `${inningLabel}、${defenseName}が併殺で一気に2つのアウトを奪います。${situationTag}で主導権を握ります。`;
-            }
-            if (actionType === 'OUT_3') {
-                return `${inningLabel}、${defenseName}が三者凡退に打ち取りチェンジ。${situationTag}、落ち着いたマウンドさばきです。`;
-            }
+            if (actionType === 'HIT_3B') return `${inningLabel}、${offenseName}が右中間を破る三塁打。${runsScored > 0 ? `${runsScored}点を返し、` : ''}好機を広げます。`;
+            if (actionType === 'HIT_2B') return `${inningLabel}、${offenseName}が外野の頭を超える二塁打。${runsScored > 0 ? `${runsScored}点が生まれ、` : ''}得点圏に走者を進めます。`;
+            if (actionType === 'HIT_1B') return `${inningLabel}、${offenseName}がセンター前へ運びます。${runsScored > 0 ? `${runsScored}点を奪い、` : ''}${situationTag}で食らいつきます。`;
+            if (actionType === 'RUNNER_ADVANCE_ONLY') return `${inningLabel}、${offenseName}が走塁で揺さぶりをかけます。${runsScored > 0 ? `生還で${runsScored}点、` : ''}走者が次の塁を陥れました。`;
+            if (actionType === 'RUNNER_CAUGHT_OUT') return `${inningLabel}、${defenseName}バッテリーが冷静な連携で走者を刺しました。${situationTag}で流れを渡しません。`;
+            if (actionType === 'SACRIFICE_BUNT_ADVANCE') return `${inningLabel}、${offenseName}が送りバントを決めました。${runsScored > 0 ? `三塁走者が生還して${runsScored}点、` : ''}確実に走者を進めます。`;
+            if (actionType === 'BAD_FLAG_OFFENSE_WIN_OUT') return `${inningLabel}、${offenseName}が読み勝ったものの${defenseName}の守備網に阻まれます。${situationTag}、惜しいアウトとなりました。`;
+            if (actionType === 'BAD_FLAG_DEFENSE_WIN_HIT') return `${inningLabel}、${defenseName}が狙い澄ました一球も${offenseName}がしぶとく弾き返します。${runsScored > 0 ? `${runsScored}点を追加、` : ''}勝負は分かりません。`;
+            if (actionType === 'DOUBLE_PLAY_2OUT') return `${inningLabel}、${defenseName}が併殺で一気に2つのアウトを奪います。${situationTag}で主導権を握ります。`;
+            if (actionType === 'OUT_3') return `${inningLabel}、${defenseName}が三者凡退に打ち取りチェンジ。${situationTag}、落ち着いたマウンドさばきです。`;
             return `${inningLabel}、${defenseName}が打球を処理してアウト。${situationTag}、一進一退の攻防が続きます。`;
         }
         setLobbyStatus(msg) {
             const el = document.getElementById('lobby-status-msg');
             if (el) el.textContent = msg;
         }
-        clearScoreTimers() {
-            this.scoreTimers.forEach(t => clearTimeout(t));
-            this.scoreTimers = [];
-        }
-        clearJoinPoll() {
-            if (this.joinPollTimer) {
-                clearInterval(this.joinPollTimer);
-                this.joinPollTimer = null;
-            }
-        }
+        clearScoreTimers() { this.scoreTimers.forEach(t => clearTimeout(t)); this.scoreTimers = []; }
+        clearJoinPoll() { if (this.joinPollTimer) { clearInterval(this.joinPollTimer); this.joinPollTimer = null; } }
         onTitleStartTapped(mode) {
             snd.init();
             this.clearJoinPoll();
+            this.pvpGameStarted = false;
             this.gameMode = mode;
             document.getElementById('title-screen').style.display = 'none';
             const gContainer = document.getElementById('game-container');
@@ -1118,11 +1075,7 @@
                 if (starsContainer) {
                     let starsHtml = '';
                     for (let i = 0; i < 25; i++) {
-                        let top = Math.random() * 85;
-                        let left = Math.random() * 95;
-                        let size = 2 + Math.random() * 3;
-                        let delay = Math.random() * 1.5;
-                        starsHtml += `<div class="star-dot" style="top:${top}%; left:${left}%; width:${size}px; height:${size}px; animation-delay:${delay}s;"></div>`;
+                        starsHtml += `<div class="star-dot" style="top:${Math.random()*85}%; left:${Math.random()*95}%; width:${2+Math.random()*3}px; height:${2+Math.random()*3}px; animation-delay:${Math.random()*1.5}s;"></div>`;
                     }
                     starsContainer.innerHTML = starsHtml;
                 }
@@ -1177,6 +1130,7 @@
         runTroubleshootDiagnostic() {
             snd.seSelect();
             this.clearJoinPoll();
+            this.pvpGameStarted = false;
             this.net.close();
             document.getElementById('room-id-input').value = "";
             this.setLobbyStatus("通信診断完了。four51k1-peer-server.onrender.com 接続をリセットしました。");
@@ -1185,6 +1139,7 @@
         async createRoom() {
             snd.seSelect();
             this.clearJoinPoll();
+            this.pvpGameStarted = false;
             let roomId = "BD-" + Math.floor(1000 + Math.random() * 9000);
             document.getElementById('room-id-input').value = roomId;
             try { navigator.clipboard.writeText(roomId); } catch(e) {}
@@ -1195,24 +1150,21 @@
             await this.net.wakeUpServer((msg) => this.setLobbyStatus(`⏳ ${msg}`));
             this.net.init(roomId, 'HOST', this.myTeam, (data) => this.handleNetworkData(data));
             this.setLobbyStatus(`📡 ルーム作成完了 [ID: ${roomId}]。ゲスト待機中...`);
+            const tryEnter = () => {
+                if (this.pvpGameStarted) return;
+                this.pvpGameStarted = true;
+                this.clearJoinPoll();
+                this.updateNetworkSignalUI(true, 15);
+                this.setLobbyStatus(`🔗 ゲスト合流成功。試合を開始します。`);
+                setTimeout(() => this.startPvpGame('ONLINE'), 700);
+            };
             this.joinPollTimer = setInterval(() => {
-                if (this.net.isConnected) {
-                    this.clearJoinPoll();
-                    this.updateNetworkSignalUI(true, 15);
-                    this.setLobbyStatus(`🔗 ゲスト合流成功。試合を開始します。`);
-                    setTimeout(() => this.startPvpGame('ONLINE'), 800);
-                    return;
-                }
+                if (this.net.isConnected) { tryEnter(); return; }
                 let saved = localStorage.getItem('bd_net_' + roomId);
                 if (saved) {
                     try {
                         let parsed = JSON.parse(saved);
-                        if (parsed.senderRole === 'GUEST' && parsed.type === 'JOIN') {
-                            this.clearJoinPoll();
-                            this.updateNetworkSignalUI(true, 15);
-                            this.setLobbyStatus(`🔗 ゲスト合流成功。試合を開始します。`);
-                            setTimeout(() => this.startPvpGame('ONLINE'), 800);
-                        }
+                        if (parsed.senderRole === 'GUEST' && parsed.type === 'JOIN') tryEnter();
                     } catch(e) {}
                 }
             }, 800);
@@ -1220,6 +1172,7 @@
         async joinRoom() {
             snd.seSelect();
             this.clearJoinPoll();
+            this.pvpGameStarted = false;
             let id = prompt("ホストから教わったID（例: BD-1234）を入力してください:");
             if (id && id.trim()) {
                 id = id.trim();
@@ -1234,13 +1187,15 @@
                 this.net.send({ type: 'JOIN', team: this.myTeam });
                 this.updateNetworkSignalUI(true, 22);
                 this.setLobbyStatus(`🔗 接続成功。ゲームへ入場します。`);
-                setTimeout(() => this.startPvpGame('ONLINE'), 900);
+                this.pvpGameStarted = true;
+                setTimeout(() => this.startPvpGame('ONLINE'), 850);
             }
         }
         startPvpSingleMode() {
             snd.seSelect();
             this.clearJoinPoll();
             this.pvpSubMode = 'SINGLE';
+            this.pvpGameStarted = true;
             this.myTeam = this.hostTeamChoice;
             this.updateNetworkSignalUI(true, 5);
             this.startPvpGame('SINGLE');
@@ -1279,15 +1234,15 @@
                 this.isTeamLocked = false;
                 this.currentPhase = 'START_MOVE';
                 this.justStartedPlayBall = false;
+                snd.stopAttackBgm();
                 this.updateBoardAndCommentary("青空のデーゲーム、間もなく試合開始です。両軍の布陣に注目です。");
             } else {
                 this.isTeamLocked = true;
                 this.currentPhase = 'ROUTINE_1_STATUS';
                 this.justStartedPlayBall = true;
-                if (this.pvpSubMode === 'SINGLE') {
-                    this.opponentFlagReady = true;
-                }
+                if (this.pvpSubMode === 'SINGLE') this.opponentFlagReady = true;
                 snd.playOpeningFanfare();
+                this.syncAttackBgmForCurrentHalf();
                 this.updateBoardAndCommentary("ナイターのエキシビションマッチ、プレイボール。1回表の攻防が始まります。");
                 this.startTurnTimer();
             }
@@ -1311,7 +1266,6 @@
                 this.currentCase = data.currentCase || this.currentCase;
                 this.battleCards = data.battleCards || this.battleCards;
                 this.lastBattleOutcome = data.outcome || this.lastBattleOutcome;
-                this.isFoul = !!data.isFoul;
                 if (data.isFoul) {
                     this.pendingFoulPair = data.foulPair || null;
                     this.triggerBattleOutcomeDisplay(true);
@@ -1341,35 +1295,19 @@
             this.timeLeft = 30;
             this.updateIndependentTimerDisplay();
             this.turnTimer = setInterval(() => {
-                if (this.gameEnded) {
-                    this.stopTurnTimer();
-                    return;
-                }
+                if (this.gameEnded) { this.stopTurnTimer(); return; }
                 this.timeLeft = Math.max(0, this.timeLeft - 1);
                 this.updateIndependentTimerDisplay();
-                if (this.timeLeft <= 0) {
-                    this.stopTurnTimer();
-                    this.handleTimeOutAutoAction();
-                }
+                if (this.timeLeft <= 0) { this.stopTurnTimer(); this.handleTimeOutAutoAction(); }
             }, 1000);
         }
-        stopTurnTimer() {
-            if (this.turnTimer) {
-                clearInterval(this.turnTimer);
-                this.turnTimer = null;
-            }
-        }
-        updateIndependentTimerDisplay() {
-            this.renderAll();
-        }
+        stopTurnTimer() { if (this.turnTimer) { clearInterval(this.turnTimer); this.turnTimer = null; } }
+        updateIndependentTimerDisplay() { this.renderAll(); }
         handleTimeOutAutoAction() {
             if (this.gameMode !== 'PVP' || this.gameEnded) return;
             if (this.currentPhase === 'ROUTINE_1_STATUS' && !this.isFlagOpened) {
-                this.playerFlagReady = true;
-                this.opponentFlagReady = true;
-                if (this.pvpSubMode === 'ONLINE') {
-                    this.net.send({ type: 'FLAG_READY', timeoutAuto: true });
-                }
+                this.playerFlagReady = true; this.opponentFlagReady = true;
+                if (this.pvpSubMode === 'ONLINE') this.net.send({ type: 'FLAG_READY', timeoutAuto: true });
                 this.executePhase1_FlagOpen();
                 return;
             }
@@ -1382,10 +1320,7 @@
                         chosenCard.used = true;
                     } else {
                         let unusedList = currentHand.filter(c => !c.used);
-                        if (unusedList.length === 0) {
-                            currentHand.forEach(c => c.used = false);
-                            unusedList = currentHand;
-                        }
+                        if (unusedList.length === 0) { currentHand.forEach(c => c.used = false); unusedList = currentHand; }
                         chosenCard = unusedList[Math.floor(Math.random() * unusedList.length)];
                         chosenCard.used = true;
                         this.selectedCardIndex = currentHand.indexOf(chosenCard);
@@ -1394,18 +1329,13 @@
                     if (this.myTeam === 'REDS') this.battleCards.visitor = myBattleCard;
                     else this.battleCards.home = myBattleCard;
                     this.playerReady = true;
-                    if (this.pvpSubMode === 'ONLINE') {
-                        this.net.send({ type: 'CARD_SELECT', card: myBattleCard, timeoutAuto: true });
-                    }
+                    if (this.pvpSubMode === 'ONLINE') this.net.send({ type: 'CARD_SELECT', card: myBattleCard, timeoutAuto: true });
                 }
                 if (!this.opponentReady) {
                     let aiTeam = (this.myTeam === 'REDS') ? 'BLACKS' : 'REDS';
                     let oppPool = this.handsData[aiTeam];
                     let unusedOpp = oppPool.filter(c => !c.used);
-                    if (unusedOpp.length === 0) {
-                        oppPool.forEach(c => c.used = false);
-                        unusedOpp = oppPool;
-                    }
+                    if (unusedOpp.length === 0) { oppPool.forEach(c => c.used = false); unusedOpp = oppPool; }
                     let fallbackCard = unusedOpp[Math.floor(Math.random() * unusedOpp.length)];
                     fallbackCard.used = true;
                     let oppBattleCard = { id: fallbackCard.id, rank: fallbackCard.rank, color: fallbackCard.color, used: true };
@@ -1416,11 +1346,8 @@
                 this.checkBothReadyAndBattle();
                 return;
             }
-            if (this.currentPhase === 'ROUTINE_3_FOUL') {
-                this.executePhase4_FoulReset(false);
-            } else if (this.currentPhase === 'ROUTINE_3_RESULT') {
-                this.executePhase4_ResetAndNext(false);
-            }
+            if (this.currentPhase === 'ROUTINE_3_FOUL') this.executePhase4_FoulReset(false);
+            else if (this.currentPhase === 'ROUTINE_3_RESULT') this.executePhase4_ResetAndNext(false);
         }
         onVsPanelTapped() {
             snd.init();
@@ -1432,63 +1359,38 @@
                         this.justStartedPlayBall = true;
                         this.currentPhase = 'ROUTINE_1_STATUS';
                         snd.playOpeningFanfare();
+                        this.syncAttackBgmForCurrentHalf();
                         this.updateBoardAndCommentary("スタンドの声援が高まる中、プレイボールがかかりました。1回表の攻撃に入ります。");
                         this.renderAll();
                         break;
-                    case 'ROUTINE_1_STATUS':
-                        this.executePhase1_FlagOpen();
-                        break;
-                    case 'ROUTINE_2_SELECT':
-                        this.tryConfirmSetup();
-                        break;
-                    case 'ROUTINE_3_RESULT':
-                        this.executePhase4_ResetAndNext();
-                        break;
-                    case 'ROUTINE_3_FOUL':
-                        this.executePhase4_FoulReset();
-                        break;
-                    default:
-                        this.renderAll();
-                        break;
+                    case 'ROUTINE_1_STATUS': this.executePhase1_FlagOpen(); break;
+                    case 'ROUTINE_2_SELECT': this.tryConfirmSetup(); break;
+                    case 'ROUTINE_3_RESULT': this.executePhase4_ResetAndNext(); break;
+                    case 'ROUTINE_3_FOUL': this.executePhase4_FoulReset(); break;
+                    default: this.renderAll(); break;
                 }
             } else {
                 switch (this.currentPhase) {
                     case 'ROUTINE_1_STATUS':
                         if (!this.playerFlagReady && !this.isFlagOpened) {
                             this.playerFlagReady = true;
-                            if (this.pvpSubMode === 'ONLINE') {
-                                this.net.send({ type: 'FLAG_READY' });
-                            }
-                            if (this.pvpSubMode === 'SINGLE') {
-                                this.opponentFlagReady = true;
-                            }
+                            if (this.pvpSubMode === 'ONLINE') this.net.send({ type: 'FLAG_READY' });
+                            if (this.pvpSubMode === 'SINGLE') this.opponentFlagReady = true;
                             this.checkBothFlagReadyAndOpen();
                         }
                         break;
-                    case 'ROUTINE_2_SELECT':
-                        this.tryConfirmSetup();
-                        break;
-                    case 'ROUTINE_3_RESULT':
-                        this.executePhase4_ResetAndNext();
-                        break;
-                    case 'ROUTINE_3_FOUL':
-                        this.executePhase4_FoulReset();
-                        break;
-                    default:
-                        this.renderAll();
-                        break;
+                    case 'ROUTINE_2_SELECT': this.tryConfirmSetup(); break;
+                    case 'ROUTINE_3_RESULT': this.executePhase4_ResetAndNext(); break;
+                    case 'ROUTINE_3_FOUL': this.executePhase4_FoulReset(); break;
+                    default: this.renderAll(); break;
                 }
             }
         }
-        onBoardOrFlagTapped() {
-            this.onVsPanelTapped();
-        }
+        onBoardOrFlagTapped() { this.onVsPanelTapped(); }
         checkBothFlagReadyAndOpen() {
             if (this.gameMode === 'PVP' && this.playerFlagReady && this.opponentFlagReady && !this.isFlagOpened) {
                 this.executePhase1_FlagOpen();
-            } else {
-                this.renderAll();
-            }
+            } else { this.renderAll(); }
         }
         executePhase1_FlagOpen() {
             this.justStartedPlayBall = false;
@@ -1501,6 +1403,7 @@
             this.battleCards.visitor = null;
             this.battleCards.home = null;
             this.selectedCardIndex = null;
+            this.syncAttackBgmForCurrentHalf();
             snd.seFlagOpenCheer();
             this.triggerGiantTextEffect('OPEN');
             const flagValues = [2,3,4,5,6,7,8,9,10];
@@ -1512,7 +1415,7 @@
             if (this.gameMode === 'PVP') this.startTurnTimer();
             this.renderAll();
         }
-        triggerGiantTextEffect(type) {
+        triggerGiantTextEffect(type, logo = '', sub = '') {
             let overlay = document.getElementById('action-effect-overlay');
             if (!overlay) return;
             overlay.innerHTML = '';
@@ -1523,8 +1426,7 @@
                 let tBot = document.createElement('div');
                 tBot.className = 'effect-giant-text anim-open-bottom';
                 tBot.textContent = 'OPEN';
-                overlay.appendChild(tTop);
-                overlay.appendChild(tBot);
+                overlay.appendChild(tTop); overlay.appendChild(tBot);
                 setTimeout(() => { overlay.innerHTML = ''; }, 900);
             } else if (type === 'BATTLE') {
                 let bMid = document.createElement('div');
@@ -1532,21 +1434,25 @@
                 bMid.textContent = 'BATTLE';
                 overlay.appendChild(bMid);
                 setTimeout(() => { overlay.innerHTML = ''; }, 900);
-            } else if (type === 'HOMERUN') {
-                let banner = document.createElement('div');
-                banner.className = 'hr-cutin-banner';
-                banner.innerHTML = `<div class="hr-cutin-logo">HOMERUN!!</div><div class="hr-cutin-sub">テッテレ〜♪ テッテレ〜♪ テッテレ〜〜ッ！</div>`;
+            } else if (type === 'CUTIN') {
+                const themeClass =
+                    logo.includes('HOMERUN') ? 'theme-hr' :
+                    logo.includes('ファール') ? 'theme-foul' :
+                    logo.includes('CHANGE') ? 'theme-change' :
+                    logo.includes('HIT') ? 'theme-hit' : 'theme-out';
+                const banner = document.createElement('div');
+                banner.className = `cutin-banner ${themeClass}`;
+                banner.innerHTML = `<div class="cutin-logo">${logo}</div>${sub ? `<div class="cutin-sub">${sub}</div>` : ''}`;
                 overlay.appendChild(banner);
-                setTimeout(() => { overlay.innerHTML = ''; }, 1650);
+                const dur = themeClass === 'theme-hr' ? 2150 : 1500;
+                setTimeout(() => { if (overlay.contains(banner)) overlay.removeChild(banner); }, dur);
             }
         }
         selectCard(idx) {
             if (!this.isFlagOpened || this.currentPhase !== 'ROUTINE_2_SELECT' || (this.gameMode === 'PVP' && this.playerReady) || this.gameEnded) return;
             let currentHand = this.handsData[this.myTeam];
             if (!currentHand[idx] || currentHand[idx].used) return;
-            if (this.selectedCardIndex !== null) {
-                currentHand[this.selectedCardIndex].used = false;
-            }
+            if (this.selectedCardIndex !== null) currentHand[this.selectedCardIndex].used = false;
             snd.seCardSetup();
             this.selectedCardIndex = idx;
             currentHand[idx].used = true;
@@ -1587,20 +1493,12 @@
                 if (this.myTeam === 'REDS') this.battleCards.visitor = myBattleCard;
                 else this.battleCards.home = myBattleCard;
                 this.playerReady = true;
-                if (this.pvpSubMode === 'ONLINE') {
-                    this.net.send({
-                        type: 'CARD_SELECT',
-                        card: myBattleCard
-                    });
-                }
+                if (this.pvpSubMode === 'ONLINE') this.net.send({ type: 'CARD_SELECT', card: myBattleCard });
                 if (this.pvpSubMode === 'SINGLE' && !this.opponentReady) {
                     let aiTeam = (this.myTeam === 'REDS') ? 'BLACKS' : 'REDS';
                     let oppPool = this.handsData[aiTeam];
                     let unusedOpp = oppPool.filter(c => !c.used);
-                    if (unusedOpp.length === 0) {
-                        oppPool.forEach(c => c.used = false);
-                        unusedOpp = oppPool;
-                    }
+                    if (unusedOpp.length === 0) { oppPool.forEach(c => c.used = false); unusedOpp = oppPool; }
                     let aiCard = this.chooseSmartCpuCard(unusedOpp, aiTeam);
                     aiCard.used = true;
                     let aiBattleCard = { id: aiCard.id, rank: aiCard.rank, color: aiCard.color, used: true };
@@ -1608,12 +1506,8 @@
                     else this.battleCards.home = aiBattleCard;
                     this.opponentReady = true;
                 }
-                if (this.pvpSubMode === 'SINGLE' || (this.playerReady && this.opponentReady)) {
-                    this.checkBothReadyAndBattle();
-                } else {
-                    this.updateBoardAndCommentary("選択が完了しました。相手ベンチの決断を待っています。");
-                    this.renderAll();
-                }
+                if (this.pvpSubMode === 'SINGLE' || (this.playerReady && this.opponentReady)) this.checkBothReadyAndBattle();
+                else { this.updateBoardAndCommentary("選択が完了しました。相手ベンチの決断を待っています。"); this.renderAll(); }
             } else {
                 if (this.myTeam === 'BLACKS') this.battleCards.visitor = myBattleCard;
                 else this.battleCards.home = myBattleCard;
@@ -1623,12 +1517,8 @@
         checkBothReadyAndBattle() {
             if (this.gameMode === 'PVP' && this.playerReady && this.opponentReady) {
                 this.stopTurnTimer();
-                if (this.pvpSubMode === 'SINGLE' || this.netRole === 'HOST') {
-                    this.executePhase3_Battle();
-                } else {
-                    this.updateBoardAndCommentary("両軍のカードが出揃いました。投球から打球の行方を見守ります。");
-                    this.renderAll();
-                }
+                if (this.pvpSubMode === 'SINGLE' || this.netRole === 'HOST') this.executePhase3_Battle();
+                else { this.updateBoardAndCommentary("両軍のカードが出揃いました。投球から打球の行方を見守ります。"); this.renderAll(); }
             }
         }
         doesCardBeat(attackerRank, defenderRank) {
@@ -1654,21 +1544,11 @@
             if (this.foulPairs.length > 0) {
                 const lastPair = this.foulPairs[this.foulPairs.length - 1];
                 const lastRank = lastPair.visitor || lastPair.home;
-                if (lastRank === 'A') {
-                    pPlayerJ += 0.10;
-                    pPlayerA = Math.max(0.15, pPlayerA - 0.08);
-                } else if (lastRank === 'J') {
-                    pPlayerK += 0.10;
-                    pPlayerJ = Math.max(0.15, pPlayerJ - 0.08);
-                }
+                if (lastRank === 'A') { pPlayerJ += 0.10; pPlayerA = Math.max(0.15, pPlayerA - 0.08); }
+                else if (lastRank === 'J') { pPlayerK += 0.10; pPlayerJ = Math.max(0.15, pPlayerJ - 0.08); }
             }
             const totalP = pPlayerA + pPlayerJ + pPlayerK + pPlayerQ;
-            const oppDist = {
-                A: pPlayerA / totalP,
-                J: pPlayerJ / totalP,
-                K: pPlayerK / totalP,
-                Q: pPlayerQ / totalP
-            };
+            const oppDist = { A: pPlayerA / totalP, J: pPlayerJ / totalP, K: pPlayerK / totalP, Q: pPlayerQ / totalP };
             const ranks = ['A', 'J', 'K', 'Q'];
             let bestCard = unusedCards[0];
             let bestScore = -Infinity;
@@ -1676,66 +1556,36 @@
                 let expectedEv = 0;
                 ranks.forEach(oppR => {
                     const prob = oppDist[oppR];
-                    if (card.rank === oppR) {
-                        expectedEv += prob * (-0.15);
-                        return;
-                    }
+                    if (card.rank === oppR) { expectedEv += prob * (-0.15); return; }
                     const cardWins = this.doesCardBeat(card.rank, oppR);
                     const isOffenseWin = isCpuOffense ? cardWins : !cardWins;
                     let outcomeValue = 0;
                     if (isCpuOffense) {
-                        if (isBadFlag) {
-                            outcomeValue = isOffenseWin ? -2.6 : 2.3;
-                        } else if (effCase === "CASE⑨") {
-                            outcomeValue = isOffenseWin ? (hasRunner ? 5.2 : 3.8) : -1.8;
-                        } else if (effCase === "CASE⑧") {
-                            outcomeValue = isOffenseWin ? 2.6 : -3.4;
-                        } else if (effCase === "CASE⑦") {
-                            outcomeValue = isOffenseWin ? 3.2 : (hasRunner ? -3.1 : -1.8);
-                        } else if (effCase === "CASE⑥" && hasRunner) {
-                            outcomeValue = isOffenseWin ? 1.7 : -1.3;
-                        } else if (effCase === "CASE⑤" && hasRunner) {
-                            outcomeValue = isOffenseWin ? 1.9 : -1.6;
-                        } else {
-                            outcomeValue = isOffenseWin ? 2.5 : -1.7;
-                        }
+                        if (isBadFlag) outcomeValue = isOffenseWin ? -2.6 : 2.3;
+                        else if (effCase === "CASE⑨") outcomeValue = isOffenseWin ? (hasRunner ? 5.2 : 3.8) : -1.8;
+                        else if (effCase === "CASE⑧") outcomeValue = isOffenseWin ? 2.6 : -3.4;
+                        else if (effCase === "CASE⑦") outcomeValue = isOffenseWin ? 3.2 : (hasRunner ? -3.1 : -1.8);
+                        else if (effCase === "CASE⑥" && hasRunner) outcomeValue = isOffenseWin ? 1.7 : -1.3;
+                        else if (effCase === "CASE⑤" && hasRunner) outcomeValue = isOffenseWin ? 1.9 : -1.6;
+                        else outcomeValue = isOffenseWin ? 2.5 : -1.7;
                     } else {
-                        if (isBadFlag) {
-                            outcomeValue = isOffenseWin ? 2.4 : -2.6;
-                        } else if (effCase === "CASE⑨") {
-                            outcomeValue = isOffenseWin ? (hasRunner ? 4.4 : 3.1) : -3.2;
-                        } else if (effCase === "CASE⑧") {
-                            outcomeValue = isOffenseWin ? 3.5 : -2.5;
-                        } else if (effCase === "CASE⑦") {
-                            outcomeValue = isOffenseWin ? (hasRunner ? 3.3 : 2.2) : -2.6;
-                        } else {
-                            outcomeValue = isOffenseWin ? 2.4 : -1.8;
-                        }
+                        if (isBadFlag) outcomeValue = isOffenseWin ? 2.4 : -2.6;
+                        else if (effCase === "CASE⑨") outcomeValue = isOffenseWin ? (hasRunner ? 4.4 : 3.1) : -3.2;
+                        else if (effCase === "CASE⑧") outcomeValue = isOffenseWin ? 3.5 : -2.5;
+                        else if (effCase === "CASE⑦") outcomeValue = isOffenseWin ? (hasRunner ? 3.3 : 2.2) : -2.6;
+                        else outcomeValue = isOffenseWin ? 2.4 : -1.8;
                     }
                     expectedEv += prob * outcomeValue;
                 });
                 let coreChoiceBonus = 0;
-                if (card.rank === 'J') {
-                    coreChoiceBonus += oppDist.A * 2.4;
-                    if (!hasA) coreChoiceBonus += 0.35;
-                } else if (card.rank === 'A') {
-                    coreChoiceBonus += (1 - oppDist.J) * 1.4;
-                    if (!hasJ) coreChoiceBonus += 0.25;
-                } else if (card.rank === 'K' && (hasA || hasJ)) {
-                    coreChoiceBonus -= 0.45;
-                } else if (card.rank === 'Q' && (hasA || hasJ)) {
-                    coreChoiceBonus -= 0.85;
-                }
+                if (card.rank === 'J') { coreChoiceBonus += oppDist.A * 2.4; if (!hasA) coreChoiceBonus += 0.35; }
+                else if (card.rank === 'A') { coreChoiceBonus += (1 - oppDist.J) * 1.4; if (!hasJ) coreChoiceBonus += 0.25; }
+                else if (card.rank === 'K' && (hasA || hasJ)) coreChoiceBonus -= 0.45;
+                else if (card.rank === 'Q' && (hasA || hasJ)) coreChoiceBonus -= 0.85;
                 const sameRankRemaining = unusedCards.filter(c => c.rank === card.rank).length;
-                const conservationPenalty = (sameRankRemaining === 1 && (card.rank === 'A' || card.rank === 'J') && this.inning < 3)
-                    ? 0.45
-                    : 0;
-                const jitter = (Math.random() - 0.5) * 0.45;
-                const totalScore = expectedEv + coreChoiceBonus - conservationPenalty + jitter;
-                if (totalScore > bestScore) {
-                    bestScore = totalScore;
-                    bestCard = card;
-                }
+                const conservationPenalty = (sameRankRemaining === 1 && (card.rank === 'A' || card.rank === 'J') && this.inning < 3) ? 0.45 : 0;
+                const totalScore = expectedEv + coreChoiceBonus - conservationPenalty + (Math.random() - 0.5) * 0.45;
+                if (totalScore > bestScore) { bestScore = totalScore; bestCard = card; }
             });
             return bestCard;
         }
@@ -1744,10 +1594,7 @@
                 let cpuTeam = (this.myTeam === 'BLACKS') ? 'REDS' : 'BLACKS';
                 let cpuPool = this.handsData[cpuTeam];
                 let unusedCpu = cpuPool.filter(c => !c.used);
-                if (unusedCpu.length === 0) {
-                    cpuPool.forEach(c => c.used = false);
-                    unusedCpu = cpuPool;
-                }
+                if (unusedCpu.length === 0) { cpuPool.forEach(c => c.used = false); unusedCpu = cpuPool; }
                 let cpuCard = this.chooseSmartCpuCard(unusedCpu, cpuTeam);
                 cpuCard.used = true;
                 let cpuBattleCard = { id: cpuCard.id, rank: cpuCard.rank, color: cpuCard.color, used: true };
@@ -1758,9 +1605,7 @@
             if (this.gameMode === 'PVP') {
                 this.stopTurnTimer();
                 this.triggerCountdownSequence(() => this.processBattleOutcome());
-            } else {
-                this.processBattleOutcome();
-            }
+            } else { this.processBattleOutcome(); }
         }
         triggerCountdownSequence(callback) {
             let overlay = document.getElementById('countdown-overlay');
@@ -1770,17 +1615,9 @@
             snd.playCountdownBeep();
             let timer = setInterval(() => {
                 count--;
-                if (count > 0) {
-                    overlay.textContent = count;
-                    snd.playCountdownBeep();
-                } else if (count === 0) {
-                    overlay.textContent = "BATTLE！";
-                    snd.playCountdownFinish();
-                } else {
-                    clearInterval(timer);
-                    overlay.style.display = 'none';
-                    if (typeof callback === 'function') callback();
-                }
+                if (count > 0) { overlay.textContent = count; snd.playCountdownBeep(); }
+                else if (count === 0) { overlay.textContent = "BATTLE！"; snd.playCountdownFinish(); }
+                else { clearInterval(timer); overlay.style.display = 'none'; if (typeof callback === 'function') callback(); }
             }, 500);
         }
         processBattleOutcome() {
@@ -1790,21 +1627,9 @@
             let homeCard = this.battleCards.home || { rank: 'K', color: 'red' };
             let isFoul = (visitorCard.rank === homeCard.rank);
             if (isFoul) {
-                this.pendingFoulPair = {
-                    visitor: visitorCard.rank,
-                    home: homeCard.rank,
-                    visitorColor: visitorCard.color,
-                    homeColor: homeCard.color
-                };
+                this.pendingFoulPair = { visitor: visitorCard.rank, home: homeCard.rank, visitorColor: visitorCard.color, homeColor: homeCard.color };
                 if (this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE' && this.netRole === 'HOST') {
-                    this.net.send({
-                        type: 'BATTLE_RESULT',
-                        flagDeck: this.flagDeck,
-                        currentCase: this.currentCase,
-                        battleCards: this.battleCards,
-                        isFoul: true,
-                        foulPair: this.pendingFoulPair
-                    });
+                    this.net.send({ type: 'BATTLE_RESULT', flagDeck: this.flagDeck, currentCase: this.currentCase, battleCards: this.battleCards, isFoul: true, foulPair: this.pendingFoulPair });
                 }
                 this.triggerBattleOutcomeDisplay(true);
                 return;
@@ -1814,138 +1639,78 @@
             let isOffenseCardWinner = (cardWinnerRole === offenseRole);
             const hadRunnerBefore = this.bases.some(Boolean);
             const rawCase = this.currentCase.rawCaseNum;
-            let effectiveCase = (!hadRunnerBefore && (rawCase === "CASE⑤" || rawCase === "CASE⑥" || rawCase === "CASE⑦"))
-                ? "CASE①"
-                : rawCase;
-            let actionType = 'OUT_1';
-            let isHit = false;
-            let isHomerun = false;
-            let isError = false;
+            let effectiveCase = (!hadRunnerBefore && (rawCase === "CASE⑤" || rawCase === "CASE⑥" || rawCase === "CASE⑦")) ? "CASE①" : rawCase;
+            let actionType = 'OUT_1', isHit = false, isHomerun = false, isError = false;
             if (rawCase === "CASE④") {
-                if (isOffenseCardWinner) {
-                    actionType = 'BAD_FLAG_OFFENSE_WIN_OUT';
-                    isHit = false;
-                } else {
-                    actionType = 'BAD_FLAG_DEFENSE_WIN_HIT';
-                    isHit = true;
-                    isError = true;
-                }
-            } else if (effectiveCase === "CASE⑤") {
-                if (isOffenseCardWinner) {
-                    actionType = 'RUNNER_ADVANCE_ONLY';
-                    isHit = false;
-                } else {
-                    actionType = 'RUNNER_CAUGHT_OUT';
-                    isHit = false;
-                }
-            } else if (effectiveCase === "CASE⑥") {
-                if (isOffenseCardWinner) {
-                    actionType = 'SACRIFICE_BUNT_ADVANCE';
-                    isHit = false;
-                } else {
-                    actionType = 'OUT_1';
-                    isHit = false;
-                }
-            } else if (effectiveCase === "CASE⑦") {
-                if (isOffenseCardWinner) {
-                    actionType = 'HIT_2B';
-                    isHit = true;
-                } else {
-                    actionType = 'DOUBLE_PLAY_2OUT';
-                    isHit = false;
-                }
+                if (isOffenseCardWinner) { actionType = 'BAD_FLAG_OFFENSE_WIN_OUT'; }
+                else { actionType = 'BAD_FLAG_DEFENSE_WIN_HIT'; isHit = true; isError = true; }
+            } else if (effectiveCase === "CASE⑤") { actionType = isOffenseCardWinner ? 'RUNNER_ADVANCE_ONLY' : 'RUNNER_CAUGHT_OUT'; }
+            else if (effectiveCase === "CASE⑥") { actionType = isOffenseCardWinner ? 'SACRIFICE_BUNT_ADVANCE' : 'OUT_1'; }
+            else if (effectiveCase === "CASE⑦") {
+                if (isOffenseCardWinner) { actionType = 'HIT_2B'; isHit = true; }
+                else { actionType = 'DOUBLE_PLAY_2OUT'; }
             } else if (effectiveCase === "CASE⑨") {
-                if (isOffenseCardWinner) {
-                    actionType = 'HOMERUN';
-                    isHit = true;
-                    isHomerun = true;
-                } else {
-                    actionType = 'OUT_1';
-                    isHit = false;
-                }
+                if (isOffenseCardWinner) { actionType = 'HOMERUN'; isHit = true; isHomerun = true; }
+                else { actionType = 'OUT_1'; }
             } else if (effectiveCase === "CASE⑧") {
-                if (isOffenseCardWinner) {
-                    actionType = 'HIT_1B';
-                    isHit = true;
-                } else {
-                    actionType = 'OUT_3';
-                    isHit = false;
-                }
+                if (isOffenseCardWinner) { actionType = 'HIT_1B'; isHit = true; }
+                else { actionType = 'OUT_3'; }
             } else if (effectiveCase === "CASE③") {
-                if (isOffenseCardWinner) {
-                    actionType = 'HIT_3B';
-                    isHit = true;
-                } else {
-                    actionType = 'OUT_1';
-                    isHit = false;
-                }
+                if (isOffenseCardWinner) { actionType = 'HIT_3B'; isHit = true; }
+                else { actionType = 'OUT_1'; }
             } else if (effectiveCase === "CASE②") {
-                if (isOffenseCardWinner) {
-                    actionType = 'HIT_2B';
-                    isHit = true;
-                } else {
-                    actionType = 'OUT_1';
-                    isHit = false;
-                }
+                if (isOffenseCardWinner) { actionType = 'HIT_2B'; isHit = true; }
+                else { actionType = 'OUT_1'; }
             } else {
-                if (isOffenseCardWinner) {
-                    actionType = 'HIT_1B';
-                    isHit = true;
-                } else {
-                    actionType = 'OUT_1';
-                    isHit = false;
-                }
+                if (isOffenseCardWinner) { actionType = 'HIT_1B'; isHit = true; }
+                else { actionType = 'OUT_1'; }
             }
             if (isHit) this.stats.hits[offenseRole]++;
             if (isHomerun) this.stats.homeRuns[offenseRole]++;
             if (isError) this.stats.errors[defenseRole]++;
             this.lastBattleOutcome = {
-                cardWinnerRole,
-                isOffenseCardWinner,
-                actionType,
-                isHit,
-                isHomerun,
-                isError,
-                hadRunnerBefore,
-                rawCaseNum: rawCase,
-                effectiveCaseNum: effectiveCase
+                cardWinnerRole, isOffenseCardWinner, actionType, isHit, isHomerun, isError,
+                hadRunnerBefore, rawCaseNum: rawCase, effectiveCaseNum: effectiveCase
             };
             if (this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE' && this.netRole === 'HOST') {
-                this.net.send({
-                    type: 'BATTLE_RESULT',
-                    flagDeck: this.flagDeck,
-                    currentCase: this.currentCase,
-                    battleCards: this.battleCards,
-                    isFoul: false,
-                    outcome: this.lastBattleOutcome
-                });
+                this.net.send({ type: 'BATTLE_RESULT', flagDeck: this.flagDeck, currentCase: this.currentCase, battleCards: this.battleCards, isFoul: false, outcome: this.lastBattleOutcome });
             }
             this.triggerBattleOutcomeDisplay(false);
+        }
+        showBattleResultCutin(actionType) {
+            const vRank = (this.battleCards.visitor && this.battleCards.visitor.rank) || '?';
+            const hRank = (this.battleCards.home && this.battleCards.home.rank) || '?';
+            const battleLabel = `BATTLE ${vRank} vs ${hRank}`;
+            if (actionType === 'HOMERUN') {
+                this.triggerGiantTextEffect('CUTIN', 'HOMERUN!!', `${battleLabel} ・ ファンファーレ炸裂！`);
+            } else if (actionType === 'HIT_3B') {
+                this.triggerGiantTextEffect('CUTIN', '3B HIT!', `${battleLabel} ・ 三塁打`);
+            } else if (actionType === 'HIT_2B') {
+                this.triggerGiantTextEffect('CUTIN', '2B HIT!', `${battleLabel} ・ 二塁打`);
+            } else if (actionType === 'HIT_1B' || actionType === 'BAD_FLAG_DEFENSE_WIN_HIT') {
+                this.triggerGiantTextEffect('CUTIN', 'HIT!', `${battleLabel} ・ 安打`);
+            } else if (actionType === 'RUNNER_ADVANCE_ONLY') {
+                this.triggerGiantTextEffect('CUTIN', 'SAFE!', `${battleLabel} ・ 走者進塁`);
+            } else if (actionType === 'SACRIFICE_BUNT_ADVANCE') {
+                this.triggerGiantTextEffect('CUTIN', 'BUNT OUT', `${battleLabel} ・ 犠打進塁`);
+            } else if (actionType === 'DOUBLE_PLAY_2OUT') {
+                this.triggerGiantTextEffect('CUTIN', 'DOUBLE PLAY!', `${battleLabel} ・ 2アウト併殺`);
+            } else if (actionType === 'OUT_3') {
+                this.triggerGiantTextEffect('CUTIN', '3 OUT!', `${battleLabel} ・ 攻守交代`);
+            } else {
+                this.triggerGiantTextEffect('CUTIN', 'OUT!', `${battleLabel} ・ 1アウト`);
+            }
         }
         playBattleOutcomeSE(outInfo) {
             const act = outInfo.actionType;
             const hadRunner = !!outInfo.hadRunnerBefore;
             const rawCase = outInfo.rawCaseNum;
             const effCase = outInfo.effectiveCaseNum;
-            if (act === 'HOMERUN') {
-                this.triggerGiantTextEffect('HOMERUN');
-                snd.seHomerunFanfare();
-                return;
-            }
-            if (hadRunner && (rawCase === 'CASE⑤' || rawCase === 'CASE⑥' || effCase === 'CASE⑤' || effCase === 'CASE⑥')) {
-                snd.seRunnerCase5Or6();
-                return;
-            }
-            const isDefenseSuppressed = !outInfo.isHit && (
-                act === 'OUT_1' ||
-                act === 'OUT_3' ||
-                act === 'DOUBLE_PLAY_2OUT' ||
-                act === 'BAD_FLAG_OFFENSE_WIN_OUT'
-            );
-            if (!hadRunner && isDefenseSuppressed) {
-                snd.seNoRunnerDefenseOut();
-                return;
-            }
+            this.showBattleResultCutin(act);
+            if (act === 'HOMERUN') { snd.seHomerunFanfare(); return; }
+            if (hadRunner && (rawCase === 'CASE⑤' || rawCase === 'CASE⑥' || effCase === 'CASE⑤' || effCase === 'CASE⑥')) { snd.seRunnerCase5Or6(); return; }
+            const isDefenseSuppressed = !outInfo.isHit && (act === 'OUT_1' || act === 'OUT_3' || act === 'DOUBLE_PLAY_2OUT' || act === 'BAD_FLAG_OFFENSE_WIN_OUT');
+            if (!hadRunner && isDefenseSuppressed) { snd.seNoRunnerDefenseOut(); return; }
             const power = (act === 'HIT_3B' || act === 'HIT_2B') ? 1.18 : 1.0;
             snd.seStandardPitchHitCheer(power);
         }
@@ -1954,9 +1719,11 @@
             this.clearScoreTimers();
             if (isFoul) {
                 this.currentPhase = 'ROUTINE_3_FOUL';
+                const fRank = (this.pendingFoulPair && this.pendingFoulPair.visitor) || '';
+                this.triggerGiantTextEffect('CUTIN', 'ファール！', fRank ? `${fRank} vs ${fRank} ・ 仕切り直し` : '同値カード ・ 打ち直し');
                 snd.playTone(440, 0.1);
-                setTimeout(() => snd.seUmpireFoul(), 600);
-                this.updateBoardAndCommentary(`${this.inning}回${this.isTop ? '表' : '裏'}、ファールボール。同じ狙いが重なり、仕切り直しとなります。`);
+                setTimeout(() => snd.seUmpireFoul(), 250);
+                this.updateBoardAndCommentary(`${this.inning}回${this.isTop ? '表' : '裏'}、ファールボール！同じ狙いが重なり、仕切り直しとなります。`);
                 if (this.gameMode === 'PVP') this.startTurnTimer();
                 this.renderAll();
                 return;
@@ -1981,15 +1748,11 @@
                         this.scores[offenseRole] = currentDisplayedScore;
                         snd.seScoreCountStep();
                         this.renderAll();
-                        if (i === scoreAdded) {
-                            this.checkWalkoffWin();
-                        }
+                        if (i === scoreAdded) this.checkWalkoffWin();
                     }, i * 550);
                     this.scoreTimers.push(t);
                 }
-            } else {
-                this.checkWalkoffWin();
-            }
+            } else { this.checkWalkoffWin(); }
             if (this.gameMode === 'PVP' && !this.gameEnded) this.startTurnTimer();
             this.renderAll();
         }
@@ -2024,25 +1787,16 @@
         }
         executePhase4_FoulReset(fromRemote = false) {
             if (this.gameEnded) return;
-            if (!fromRemote && this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') {
-                this.net.send({ type: 'FOUL_RESET' });
-            }
+            if (!fromRemote && this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') this.net.send({ type: 'FOUL_RESET' });
             snd.seGroundMaintenance();
             if (this.pendingFoulPair) {
                 this.foulPairs.push(this.pendingFoulPair);
                 this.pendingFoulPair = null;
-                if (this.foulPairs.length >= 7) {
-                    this.foulPairs = [];
-                    this.resetHands();
-                }
+                if (this.foulPairs.length >= 7) { this.foulPairs = []; this.resetHands(); }
             }
-            this.battleCards.visitor = null;
-            this.battleCards.home = null;
-            this.selectedCardIndex = null;
-            this.playerReady = false;
-            this.opponentReady = false;
-            this.currentPhase = 'ROUTINE_2_SELECT';
-            this.isFlagOpened = true;
+            this.battleCards.visitor = null; this.battleCards.home = null;
+            this.selectedCardIndex = null; this.playerReady = false; this.opponentReady = false;
+            this.currentPhase = 'ROUTINE_2_SELECT'; this.isFlagOpened = true;
             const ctx = this.getSituationContext(0);
             this.updateBoardAndCommentary(`ファール後の打ち直し。${ctx.situationTag}、次の一球に注目です。`);
             if (this.gameMode === 'PVP') this.startTurnTimer();
@@ -2050,52 +1804,31 @@
         }
         executePhase4_ResetAndNext(fromRemote = false) {
             if (this.gameEnded) return;
-            if (!fromRemote && this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') {
-                this.net.send({ type: 'NEXT_ROUND' });
-            }
-            if (this.inning === 3 && !this.isTop && this.scores.home > this.scores.visitor) {
-                this.endGame();
-                return;
-            }
-            if (this.inning === 3 && this.isTop && this.outs >= 3 && this.scores.home > this.scores.visitor) {
-                this.endGame();
-                return;
-            }
+            if (!fromRemote && this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') this.net.send({ type: 'NEXT_ROUND' });
+            if (this.inning === 3 && !this.isTop && this.scores.home > this.scores.visitor) { this.endGame(); return; }
+            if (this.inning === 3 && this.isTop && this.outs >= 3 && this.scores.home > this.scores.visitor) { this.endGame(); return; }
+            let changedHalf = false;
             if (this.outs >= 3) {
-                if (this.checkColdGameAtHalfOrFullEnd()) {
-                    return;
-                }
+                if (this.checkColdGameAtHalfOrFullEnd()) return;
+                changedHalf = true;
                 snd.seChange();
-                this.outs = 0;
-                this.bases = [false, false, false];
-                this.isTop = !this.isTop;
-                if (!this.isTop && this.inning === 3 && this.scores.home > this.scores.visitor) {
-                    this.endGame();
-                    return;
-                }
-                if (this.isTop) {
-                    this.inning++;
-                    if (this.inning > 3) {
-                        this.endGame();
-                        return;
-                    }
-                }
-            } else {
-                snd.seGroundMaintenance();
-            }
+                this.outs = 0; this.bases = [false, false, false]; this.isTop = !this.isTop;
+                if (!this.isTop && this.inning === 3 && this.scores.home > this.scores.visitor) { this.endGame(); return; }
+                if (this.isTop) { this.inning++; if (this.inning > 3) { this.endGame(); return; } }
+            } else { snd.seGroundMaintenance(); }
             this.resetHands();
             this.currentPhase = 'ROUTINE_1_STATUS';
-            this.isFlagOpened = false;
-            this.justStartedPlayBall = false;
+            this.isFlagOpened = false; this.justStartedPlayBall = false;
             this.playerFlagReady = false;
             this.opponentFlagReady = (this.gameMode === 'PVP' && this.pvpSubMode === 'SINGLE');
-            this.foulPairs = [];
-            this.pendingFoulPair = null;
-            this.battleCards.visitor = null;
-            this.battleCards.home = null;
-            this.selectedCardIndex = null;
-            this.playerReady = false;
-            this.opponentReady = false;
+            this.foulPairs = []; this.pendingFoulPair = null;
+            this.battleCards.visitor = null; this.battleCards.home = null;
+            this.selectedCardIndex = null; this.playerReady = false; this.opponentReady = false;
+            this.syncAttackBgmForCurrentHalf();
+            if (changedHalf) {
+                const nextOffense = this.getTeamLabelByRole(this.getOffenseRole());
+                this.triggerGiantTextEffect('CUTIN', 'CHANGE!', `${this.inning}回${this.isTop ? '表' : '裏'} ・ ${nextOffense}の攻撃`);
+            }
             const ctx = this.getSituationContext(0);
             this.updateBoardAndCommentary(`${this.inning}回${this.isTop ? '表' : '裏'}、${ctx.situationTag}。次の勝負へ移ります。`);
             if (this.gameMode === 'PVP') this.startTurnTimer();
@@ -2108,8 +1841,7 @@
             this.clearScoreTimers();
             snd.playGameSetFanfare();
             let winnerRole = this.scores.home > this.scores.visitor ? 'home' : (this.scores.visitor > this.scores.home ? 'visitor' : 'DRAW');
-            let newsTitleText = (this.gameMode === 'PVP') ? "速報：ブラックドーム・ナイター試合結果" : "速報：デーゲーム試合結果";
-            document.getElementById('news-title-txt').textContent = newsTitleText;
+            document.getElementById('news-title-txt').textContent = (this.gameMode === 'PVP') ? "速報：ブラックドーム・ナイター試合結果" : "速報：デーゲーム試合結果";
             let vName = (this.gameMode === 'PVP') ? 'REDS' : 'BLACKS';
             let hName = (this.gameMode === 'PVP') ? 'BLACKS' : 'REDS';
             let tableHtml = `<tr><th>TEAM</th><th>1</th><th>2</th><th>3</th><th>R</th><th>H</th><th>E</th></tr>`;
@@ -2117,15 +1849,13 @@
             tableHtml += `<tr><td>${hName} (H)</td><td>${this.inningScores.home[0]||0}</td><td>${this.inningScores.home[1]||0}</td><td>${this.inningScores.home[2]||0}</td><td><b>${this.scores.home}</b></td><td>${this.stats.hits.home}</td><td>${this.stats.errors.home}</td></tr>`;
             document.getElementById('news-score-table').innerHTML = tableHtml;
             let winName = winnerRole === 'DRAW' ? '引き分け' : (winnerRole === 'home' ? hName : vName);
-            let statsHtml = `<b>【試合速報】</b> 試合終了。勝者：${winName}`;
-            document.getElementById('news-stats-content').innerHTML = statsHtml;
+            document.getElementById('news-stats-content').innerHTML = `<b>【試合速報】</b> 試合終了。勝者：${winName}`;
             document.getElementById('result-screen').style.display = 'flex';
         }
         requestRematch() {
             snd.seSelect();
-            if (this.gameMode === 'CPU' || this.pvpSubMode === 'SINGLE') {
-                this.restartMatch();
-            } else {
+            if (this.gameMode === 'CPU' || this.pvpSubMode === 'SINGLE') this.restartMatch();
+            else {
                 this.net.send({ type: 'REMATCH_REQ' });
                 document.getElementById('news-stats-content').innerHTML += `<br><span style="color:#00E5FF;">再戦リクエストを送信しました。相手の応答を待っています…</span>`;
             }
@@ -2133,90 +1863,50 @@
         acceptRematch() {
             snd.seSelect();
             document.getElementById('rematch-modal').style.display = 'none';
-            if (this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') {
-                this.net.send({ type: 'REMATCH_ACCEPT' });
-            }
+            if (this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') this.net.send({ type: 'REMATCH_ACCEPT' });
             this.restartMatch();
         }
         declineRematch() {
             snd.seSelect();
             document.getElementById('rematch-modal').style.display = 'none';
-            if (this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') {
-                this.net.send({ type: 'REMATCH_DECLINE' });
-            }
+            if (this.gameMode === 'PVP' && this.pvpSubMode === 'ONLINE') this.net.send({ type: 'REMATCH_DECLINE' });
             this.returnToTitle();
         }
-        restartMatch() {
-            document.getElementById('result-screen').style.display = 'none';
-            this.startMatchInit();
-        }
+        restartMatch() { document.getElementById('result-screen').style.display = 'none'; this.startMatchInit(); }
         returnToTitle() {
-            this.stopTurnTimer();
-            this.clearScoreTimers();
-            this.clearJoinPoll();
-            this.net.close();
-            this.gameEnded = false;
-            snd.init();
+            this.stopTurnTimer(); this.clearScoreTimers(); this.clearJoinPoll();
+            snd.stopAttackBgm();
+            this.pvpGameStarted = false;
+            this.net.close(); this.gameEnded = false; snd.init();
             document.getElementById('result-screen').style.display = 'none';
             document.getElementById('rematch-modal').style.display = 'none';
             document.getElementById('game-container').style.display = 'none';
             document.getElementById('lobby-screen').style.display = 'none';
             document.getElementById('title-screen').style.display = 'flex';
-            this.currentPhase = 'START_MOVE';
-            this.isTeamLocked = false;
-            this.justStartedPlayBall = false;
-            this.inning = 1;
-            this.isTop = true;
-            this.outs = 0;
-            this.scores = { visitor: 0, home: 0 };
-            this.inningScores = { visitor: [0,0,0], home: [0,0,0] };
-            this.bases = [false, false, false];
-            this.selectedCardIndex = null;
-            this.isFlagOpened = false;
+            this.currentPhase = 'START_MOVE'; this.isTeamLocked = false; this.justStartedPlayBall = false;
+            this.inning = 1; this.isTop = true; this.outs = 0;
+            this.scores = { visitor: 0, home: 0 }; this.inningScores = { visitor: [0,0,0], home: [0,0,0] };
+            this.bases = [false, false, false]; this.selectedCardIndex = null; this.isFlagOpened = false;
             this.battleCards = { visitor: null, home: null };
-            this.playerFlagReady = false;
-            this.opponentFlagReady = false;
-            this.playerReady = false;
-            this.opponentReady = false;
-            this.foulPairs = [];
-            this.pendingFoulPair = null;
-            this.resetHands();
-            this.renderAll();
+            this.playerFlagReady = false; this.opponentFlagReady = false; this.playerReady = false; this.opponentReady = false;
+            this.foulPairs = []; this.pendingFoulPair = null; this.resetHands(); this.renderAll();
         }
         evaluateCase(visitorVal, homeVal) {
             const d = Math.abs(visitorVal - homeVal);
             const hasRunner = this.bases.some(Boolean);
-            let rawCase = "CASE⑨";
-            if (d === 1) rawCase = "CASE①";
-            else if (d === 2) rawCase = "CASE②";
-            else if (d === 3) rawCase = "CASE③";
-            else if (d === 4) rawCase = "CASE④";
-            else if (d === 5) rawCase = "CASE⑤";
-            else if (d === 6) rawCase = "CASE⑥";
-            else if (d === 7) rawCase = "CASE⑦";
-            else if (d === 8) rawCase = "CASE⑧";
-            else rawCase = "CASE⑨";
-            let effectiveCase = (!hasRunner && (rawCase === "CASE⑤" || rawCase === "CASE⑥" || rawCase === "CASE⑦"))
-                ? "CASE①"
-                : rawCase;
-            let desc = "";
-            if (effectiveCase === "CASE⑨") desc = "ホームラン or 1アウト";
-            else if (effectiveCase === "CASE⑧") desc = "ヒット or 3アウト";
-            else if (effectiveCase === "CASE⑦") desc = "2Bヒット or 2アウト(Wプレー)";
-            else if (effectiveCase === "CASE⑥") desc = "犠打(走者進塁+1アウト) or 1アウト";
-            else if (effectiveCase === "CASE⑤") desc = "ランナー進塁(打者不変) or 走者アウト";
-            else if (effectiveCase === "CASE④") desc = "バッドフラグ(勝者不利:攻勝→1死/守勝→打撃)";
-            else if (effectiveCase === "CASE③") desc = "3Bヒット or 1アウト";
-            else if (effectiveCase === "CASE②") desc = "2Bヒット or 1アウト";
-            else desc = "シングルヒット or 1アウト";
+            let rawCase = d === 1 ? "CASE①" : d === 2 ? "CASE②" : d === 3 ? "CASE③" : d === 4 ? "CASE④" :
+                d === 5 ? "CASE⑤" : d === 6 ? "CASE⑥" : d === 7 ? "CASE⑦" : d === 8 ? "CASE⑧" : "CASE⑨";
+            let effectiveCase = (!hasRunner && (rawCase === "CASE⑤" || rawCase === "CASE⑥" || rawCase === "CASE⑦")) ? "CASE①" : rawCase;
+            let desc = effectiveCase === "CASE⑨" ? "ホームラン or 1アウト" :
+                effectiveCase === "CASE⑧" ? "ヒット or 3アウト" :
+                effectiveCase === "CASE⑦" ? "2Bヒット or 2アウト(Wプレー)" :
+                effectiveCase === "CASE⑥" ? "犠打(走者進塁+1アウト) or 1アウト" :
+                effectiveCase === "CASE⑤" ? "ランナー進塁(打者不変) or 走者アウト" :
+                effectiveCase === "CASE④" ? "バッドフラグ(勝者不利:攻勝→1死/守勝→打撃)" :
+                effectiveCase === "CASE③" ? "3Bヒット or 1アウト" :
+                effectiveCase === "CASE②" ? "2Bヒット or 1アウト" : "シングルヒット or 1アウト";
             const label = (!hasRunner && rawCase !== effectiveCase) ? `${effectiveCase}(${rawCase}代替)` : effectiveCase;
-            return {
-                caseNum: label,
-                rawCaseNum: rawCase,
-                effectiveCaseNum: effectiveCase,
-                description: desc,
-                isBadFlag: rawCase === "CASE④"
-            };
+            return { caseNum: label, rawCaseNum: rawCase, effectiveCaseNum: effectiveCase, description: desc, isBadFlag: rawCase === "CASE④" };
         }
         getRankVal(r) { return r === 'A' ? 4 : r === 'K' ? 3 : r === 'Q' ? 2 : 1; }
         advanceRunnersOnly(ofs) {
@@ -2227,188 +1917,109 @@
         applyCorrectCaseResult(actionType) {
             const ofs = this.getOffenseRole();
             if (actionType === 'HOMERUN') {
-                const scored = (this.bases[0] ? 1 : 0) + (this.bases[1] ? 1 : 0) + (this.bases[2] ? 1 : 0) + 1;
-                this.scores[ofs] += scored;
+                this.scores[ofs] += (this.bases[0]?1:0) + (this.bases[1]?1:0) + (this.bases[2]?1:0) + 1;
                 this.bases = [false, false, false];
             } else if (actionType === 'HIT_3B') {
-                const scored = (this.bases[0] ? 1 : 0) + (this.bases[1] ? 1 : 0) + (this.bases[2] ? 1 : 0);
-                this.scores[ofs] += scored;
+                this.scores[ofs] += (this.bases[0]?1:0) + (this.bases[1]?1:0) + (this.bases[2]?1:0);
                 this.bases = [false, false, true];
             } else if (actionType === 'HIT_2B') {
                 let scored = 0;
                 if (this.bases[2]) { scored++; this.bases[2] = false; }
                 if (this.bases[1]) { scored++; this.bases[1] = false; }
                 if (this.bases[0]) { this.bases[2] = true; this.bases[0] = false; }
-                this.bases[1] = true;
-                if (scored > 0) this.scores[ofs] += scored;
+                this.bases[1] = true; if (scored > 0) this.scores[ofs] += scored;
             } else if (actionType === 'HIT_1B' || actionType === 'BAD_FLAG_DEFENSE_WIN_HIT') {
                 let scored = 0;
                 if (this.bases[2]) { scored++; this.bases[2] = false; }
                 if (this.bases[1]) { scored++; this.bases[1] = false; }
                 if (this.bases[0]) { this.bases[1] = true; this.bases[0] = false; }
-                this.bases[0] = true;
-                if (scored > 0) this.scores[ofs] += scored;
-            } else if (actionType === 'RUNNER_ADVANCE_ONLY') {
-                this.advanceRunnersOnly(ofs);
-            } else if (actionType === 'RUNNER_CAUGHT_OUT') {
-                if (this.bases[0]) this.bases[0] = false;
-                else if (this.bases[1]) this.bases[1] = false;
-                else if (this.bases[2]) this.bases[2] = false;
+                this.bases[0] = true; if (scored > 0) this.scores[ofs] += scored;
+            } else if (actionType === 'RUNNER_ADVANCE_ONLY') this.advanceRunnersOnly(ofs);
+            else if (actionType === 'RUNNER_CAUGHT_OUT') {
+                if (this.bases[0]) this.bases[0] = false; else if (this.bases[1]) this.bases[1] = false; else if (this.bases[2]) this.bases[2] = false;
                 this.outs++;
-            } else if (actionType === 'SACRIFICE_BUNT_ADVANCE') {
-                this.advanceRunnersOnly(ofs);
-                this.outs++;
-            } else if (actionType === 'BAD_FLAG_OFFENSE_WIN_OUT' || actionType === 'OUT_1') {
-                this.outs++;
-            } else if (actionType === 'DOUBLE_PLAY_2OUT') {
-                if (this.bases[0]) this.bases[0] = false;
-                this.outs += 2;
-            } else if (actionType === 'OUT_3') {
-                this.outs += 3;
-            }
+            } else if (actionType === 'SACRIFICE_BUNT_ADVANCE') { this.advanceRunnersOnly(ofs); this.outs++; }
+            else if (actionType === 'BAD_FLAG_OFFENSE_WIN_OUT' || actionType === 'OUT_1') this.outs++;
+            else if (actionType === 'DOUBLE_PLAY_2OUT') { if (this.bases[0]) this.bases[0] = false; this.outs += 2; }
+            else if (actionType === 'OUT_3') this.outs += 3;
         }
         updateBoardAndCommentary(k1) {
             let cm = document.getElementById('commentary-box');
             if (cm) cm.innerHTML = `<span style="color:#fff;">${k1}</span>`;
         }
         applyTeamBoardsLayout() {
-            let cb = document.getElementById('case-box');
-            let sb = document.getElementById('sub-guide-box');
-            let tb = document.getElementById('timer-board-el');
+            let cb = document.getElementById('case-box'), sb = document.getElementById('sub-guide-box'), tb = document.getElementById('timer-board-el');
             if (!cb || !sb || !tb) return;
             let isPlayerVisitor = (this.gameMode === 'CPU') ? (this.myTeam === 'BLACKS') : (this.myTeam === 'REDS');
-            let mainPosCls = isPlayerVisitor ? "pos-visitor" : "pos-home";
-            let subDiagCls = isPlayerVisitor ? "diag-bottom-right" : "diag-bottom-left";
             let teamColorCls = (this.myTeam === 'BLACKS') ? "bg-black" : "bg-red";
-            cb.className = `board ${mainPosCls} ${teamColorCls}`;
-            sb.className = `sub-guide-board ${subDiagCls} ${teamColorCls}`;
+            cb.className = `board ${isPlayerVisitor ? "pos-visitor" : "pos-home"} ${teamColorCls}`;
+            sb.className = `sub-guide-board ${isPlayerVisitor ? "diag-bottom-right" : "diag-bottom-left"} ${teamColorCls}`;
             sb.style.display = 'flex';
             if (this.gameMode === 'CPU' && this.currentPhase === 'START_MOVE' && !this.isTeamLocked) {
-                if (this.myTeam === 'BLACKS') {
-                    cb.innerHTML = `<span class="case-num-txt">VISITORルート</span><span class="case-desc-txt">先攻 BLACKS(攻撃)</span>`;
-                } else {
-                    cb.innerHTML = `<span class="case-num-txt">HOMEルート</span><span class="case-desc-txt">後攻 REDS(守備)</span>`;
-                }
+                cb.innerHTML = this.myTeam === 'BLACKS'
+                    ? `<span class="case-num-txt">VISITORルート</span><span class="case-desc-txt">先攻 BLACKS(攻撃)</span>`
+                    : `<span class="case-num-txt">HOMEルート</span><span class="case-desc-txt">後攻 REDS(守備)</span>`;
             } else if (this.justStartedPlayBall && this.inning === 1 && this.isTop && this.outs === 0 && !this.isFlagOpened) {
                 cb.innerHTML = `<span class="case-num-txt" style="font-size:15px;">プレイボール！</span>`;
             } else if (this.currentPhase === 'ROUTINE_2_SELECT' || this.currentPhase === 'ROUTINE_3_RESULT' || this.currentPhase === 'ROUTINE_3_FOUL') {
                 cb.innerHTML = `<span class="case-num-txt">${this.currentCase.caseNum}</span><span class="case-desc-txt">${this.currentCase.description}</span>`;
             } else {
                 let activeBases = [];
-                if (this.bases[0]) activeBases.push("1塁");
-                if (this.bases[1]) activeBases.push("2塁");
-                if (this.bases[2]) activeBases.push("3塁");
-                let runnerText = activeBases.length === 0 ? "走者なし" : activeBases.join("");
-                let inningText = `${this.inning}回${this.isTop ? '表' : '裏'}`;
-                let routeLabel = (this.gameMode === 'PVP')
-                    ? (this.myTeam === 'BLACKS' ? 'HOMEルート' : 'VISITORルート')
-                    : (this.myTeam === 'BLACKS' ? 'VISITORルート' : 'HOMEルート');
-                cb.innerHTML = `<span class="case-desc-txt" style="color:#00E5FF; margin-top:0;">${routeLabel}</span><span class="case-num-txt">${inningText} ${this.outs}アウト</span><span class="case-desc-txt" style="color:#ff0;">${runnerText}</span>`;
+                if (this.bases[0]) activeBases.push("1塁"); if (this.bases[1]) activeBases.push("2塁"); if (this.bases[2]) activeBases.push("3塁");
+                let routeLabel = (this.gameMode === 'PVP') ? (this.myTeam === 'BLACKS' ? 'HOMEルート' : 'VISITORルート') : (this.myTeam === 'BLACKS' ? 'VISITORルート' : 'HOMEルート');
+                cb.innerHTML = `<span class="case-desc-txt" style="color:#00E5FF; margin-top:0;">${routeLabel}</span><span class="case-num-txt">${this.inning}回${this.isTop?'表':'裏'} ${this.outs}アウト</span><span class="case-desc-txt" style="color:#ff0;">${activeBases.length===0?"走者なし":activeBases.join("")}</span>`;
             }
-            if (this.gameMode === 'CPU' && this.currentPhase === 'START_MOVE' && !this.isTeamLocked) {
-                sb.innerHTML = "チームを選び<br>VSタップして開始";
-            } else if (this.currentPhase === 'ROUTINE_1_STATUS') {
-                if (this.gameMode === 'PVP' && this.playerFlagReady && !this.opponentFlagReady) {
-                    sb.innerHTML = "フラグ準備完了！<br>相手待機中…";
-                } else {
-                    sb.innerHTML = "VSタップで<br>フラグオープン！";
-                }
-            } else if (this.currentPhase === 'ROUTINE_2_SELECT') {
-                if (this.gameMode === 'PVP' && this.playerReady) {
-                    sb.innerHTML = "セット完了！<br>相手の選択待機中";
-                } else {
-                    sb.innerHTML = "カードを選んで<br>VSをタップ！";
-                }
-            } else if (this.currentPhase === 'ROUTINE_3_FOUL') {
-                sb.innerHTML = "ファール！<br>VSタップで打ち直し";
-            } else if (this.currentPhase === 'ROUTINE_3_RESULT') {
-                sb.innerHTML = "VSタップで<br>次の打席へ！";
-            }
-            if (this.gameMode === 'CPU') {
-                tb.style.display = 'none';
-            } else {
+            if (this.gameMode === 'CPU' && this.currentPhase === 'START_MOVE' && !this.isTeamLocked) sb.innerHTML = "チームを選び<br>VSタップして開始";
+            else if (this.currentPhase === 'ROUTINE_1_STATUS') sb.innerHTML = (this.gameMode === 'PVP' && this.playerFlagReady && !this.opponentFlagReady) ? "フラグ準備完了！<br>相手待機中…" : "VSタップで<br>フラグオープン！";
+            else if (this.currentPhase === 'ROUTINE_2_SELECT') sb.innerHTML = (this.gameMode === 'PVP' && this.playerReady) ? "セット完了！<br>相手の選択待機中" : "カードを選んで<br>VSをタップ！";
+            else if (this.currentPhase === 'ROUTINE_3_FOUL') sb.innerHTML = "ファール！<br>VSタップで打ち直し";
+            else if (this.currentPhase === 'ROUTINE_3_RESULT') sb.innerHTML = "VSタップで<br>次の打席へ！";
+            if (this.gameMode === 'CPU') tb.style.display = 'none';
+            else {
                 tb.style.display = 'flex';
-                let timerPosCls = isPlayerVisitor ? "pos-home" : "pos-visitor";
-                tb.className = `timer-board ${timerPosCls}`;
-                let tLbl = document.getElementById('timer-lbl');
-                let tVal = document.getElementById('timer-val');
-                let isWaiting = (this.currentPhase === 'ROUTINE_1_STATUS' && this.playerFlagReady && !this.opponentFlagReady) ||
-                                (this.currentPhase === 'ROUTINE_2_SELECT' && this.playerReady && !this.opponentReady);
-                if (isWaiting) {
-                    tLbl.textContent = "STATUS";
-                    tVal.innerHTML = `<span style="font-size:12px; color:#00E5FF;">wait...</span>`;
-                } else {
-                    tLbl.textContent = "TIMING";
-                    tVal.textContent = `${this.timeLeft}s`;
-                    tVal.style.color = this.timeLeft <= 5 ? '#FF0000' : '#FFD700';
-                }
+                tb.className = `timer-board ${isPlayerVisitor ? "pos-home" : "pos-visitor"}`;
+                let tLbl = document.getElementById('timer-lbl'), tVal = document.getElementById('timer-val');
+                let isWaiting = (this.currentPhase === 'ROUTINE_1_STATUS' && this.playerFlagReady && !this.opponentFlagReady) || (this.currentPhase === 'ROUTINE_2_SELECT' && this.playerReady && !this.opponentReady);
+                if (isWaiting) { tLbl.textContent = "STATUS"; tVal.innerHTML = `<span style="font-size:12px; color:#00E5FF;">wait...</span>`; }
+                else { tLbl.textContent = "TIMING"; tVal.textContent = `${this.timeLeft}s`; tVal.style.color = this.timeLeft <= 5 ? '#FF0000' : '#FFD700'; }
             }
         }
         renderAll() {
-            let vName = (this.gameMode === 'PVP') ? 'REDS' : 'BLACKS';
-            let hName = (this.gameMode === 'PVP') ? 'BLACKS' : 'REDS';
+            let vName = (this.gameMode === 'PVP') ? 'REDS' : 'BLACKS', hName = (this.gameMode === 'PVP') ? 'BLACKS' : 'REDS';
             document.getElementById('left-team-name').textContent = vName;
             document.getElementById('right-team-name').textContent = hName;
             document.getElementById('left-score').textContent = this.scores.visitor;
             document.getElementById('right-score').textContent = this.scores.home;
-            let offenseRole = this.getOffenseRole();
-            let leftIsOffense = (offenseRole === 'visitor');
-            let rightIsOffense = (offenseRole === 'home');
-            if (this.gameMode === 'PVP') {
-                document.getElementById('header-left-team').className = `team-box reds` + (leftIsOffense ? "" : " defending");
-                document.getElementById('header-right-team').className = `team-box blacks` + (rightIsOffense ? "" : " defending");
-            } else {
-                document.getElementById('header-left-team').className = `team-box blacks` + (leftIsOffense ? "" : " defending");
-                document.getElementById('header-right-team').className = `team-box reds` + (rightIsOffense ? "" : " defending");
-            }
+            let offenseRole = this.getOffenseRole(), leftIsOffense = (offenseRole === 'visitor'), rightIsOffense = (offenseRole === 'home');
+            document.getElementById('header-left-team').className = `team-box ${this.gameMode==='PVP'?'reds':'blacks'}` + (leftIsOffense ? "" : " defending");
+            document.getElementById('header-right-team').className = `team-box ${this.gameMode==='PVP'?'blacks':'reds'}` + (rightIsOffense ? "" : " defending");
             let itEl = document.getElementById('inning-txt');
-            if (itEl) {
-                let inningStr = `${this.inning}回${this.isTop ? '表' : '裏'}`;
-                let leftSignal = leftIsOffense ? "【攻】" : "【守】";
-                let rightSignal = rightIsOffense ? "【攻】" : "【守】";
-                itEl.innerHTML = `<span style="font-size:11px; color:#FFFF00;">${leftSignal}</span>${inningStr}<span style="font-size:11px; color:#FFFF00;">${rightSignal}</span>`;
-            }
-            for (let i = 0; i < 3; i++) {
-                let dot = document.getElementById(`out-${i}`);
-                if (dot) dot.className = `out-ball ${i < this.outs ? 'active' : ''}`;
-            }
-            [0,1,2].forEach(i => {
-                let b = document.getElementById(`base-${i+1}`);
-                if (b) b.className = `base b-${i===0?'first':i===1?'second':'third'} ${this.bases[i]?'active':''}`;
-            });
+            if (itEl) itEl.innerHTML = `<span style="font-size:11px; color:#FFFF00;">${leftIsOffense?"【攻】":"【守】"}</span>${this.inning}回${this.isTop?'表':'裏'}<span style="font-size:11px; color:#FFFF00;">${rightIsOffense?"【攻】":"【守】"}</span>`;
+            for (let i = 0; i < 3; i++) { let dot = document.getElementById(`out-${i}`); if (dot) dot.className = `out-ball ${i < this.outs ? 'active' : ''}`; }
+            [0,1,2].forEach(i => { let b = document.getElementById(`base-${i+1}`); if (b) b.className = `base b-${i===0?'first':i===1?'second':'third'} ${this.bases[i]?'active':''}`; });
             this.applyTeamBoardsLayout();
             this.renderCardUnit('pos-top-flag', this.isFlagOpened ? { rank: this.flagDeck.visitorVal, color: (this.gameMode === 'PVP' ? 'red' : 'black') } : null, !this.isFlagOpened);
             this.renderCardUnit('pos-bottom-flag', this.isFlagOpened ? { rank: this.flagDeck.homeVal, color: (this.gameMode === 'PVP' ? 'black' : 'red') } : null, !this.isFlagOpened);
-            let lb = document.getElementById('pos-left-battle');
-            let rb = document.getElementById('pos-right-battle');
+            let lb = document.getElementById('pos-left-battle'), rb = document.getElementById('pos-right-battle');
             if (lb && rb) {
                 let isRevealed = (this.currentPhase === 'ROUTINE_3_RESULT' || this.currentPhase === 'ROUTINE_3_FOUL');
-                let visitorCard = this.battleCards.visitor;
-                let homeCard = this.battleCards.home;
+                let visitorCard = this.battleCards.visitor, homeCard = this.battleCards.home;
                 if (this.gameMode === 'CPU') {
                     let isPlayerLeft = (this.myTeam === 'BLACKS');
-                    if (visitorCard) {
-                        let showVisitor = isPlayerLeft || isRevealed;
-                        lb.className = `game-card ${showVisitor ? (visitorCard.color === 'black' ? 'card-black' : 'card-red') : 'card-hidden'} pos-left-battle`;
-                        lb.textContent = showVisitor ? visitorCard.rank : "";
-                    } else { lb.className = "game-card card-hidden pos-left-battle"; lb.textContent = ""; }
-                    if (homeCard) {
-                        let showHome = !isPlayerLeft || isRevealed;
-                        rb.className = `game-card ${showHome ? (homeCard.color === 'red' ? 'card-red' : 'card-black') : 'card-hidden'} pos-right-battle`;
-                        rb.textContent = showHome ? homeCard.rank : "";
-                    } else { rb.className = "game-card card-hidden pos-right-battle"; rb.textContent = ""; }
+                    let showV = visitorCard && (isPlayerLeft || isRevealed);
+                    lb.className = `game-card ${showV ? (visitorCard.color === 'black' ? 'card-black' : 'card-red') : 'card-hidden'} pos-left-battle`;
+                    lb.textContent = showV ? visitorCard.rank : "";
+                    let showH = homeCard && (!isPlayerLeft || isRevealed);
+                    rb.className = `game-card ${showH ? (homeCard.color === 'red' ? 'card-red' : 'card-black') : 'card-hidden'} pos-right-battle`;
+                    rb.textContent = showH ? homeCard.rank : "";
                 } else {
                     let isVisitorMyTeam = (this.myTeam === 'REDS');
-                    if (visitorCard) {
-                        let showVisitor = isVisitorMyTeam || isRevealed;
-                        lb.className = `game-card ${showVisitor ? (visitorCard.color === 'red' ? 'card-red' : 'card-black') : 'card-hidden'} pos-left-battle`;
-                        lb.textContent = showVisitor ? visitorCard.rank : "";
-                    } else { lb.className = "game-card card-hidden pos-left-battle"; lb.textContent = ""; }
-                    if (homeCard) {
-                        let showHome = !isVisitorMyTeam || isRevealed;
-                        rb.className = `game-card ${showHome ? (homeCard.color === 'black' ? 'card-black' : 'card-red') : 'card-hidden'} pos-right-battle`;
-                        rb.textContent = showHome ? homeCard.rank : "";
-                    } else { rb.className = "game-card card-hidden pos-right-battle"; rb.textContent = ""; }
+                    let showV = visitorCard && (isVisitorMyTeam || isRevealed);
+                    lb.className = `game-card ${showV ? (visitorCard.color === 'red' ? 'card-red' : 'card-black') : 'card-hidden'} pos-left-battle`;
+                    lb.textContent = showV ? visitorCard.rank : "";
+                    let showH = homeCard && (!isVisitorMyTeam || isRevealed);
+                    rb.className = `game-card ${showH ? (homeCard.color === 'black' ? 'card-black' : 'card-red') : 'card-hidden'} pos-right-battle`;
+                    rb.textContent = showH ? homeCard.rank : "";
                 }
             }
             this.renderFoulHistory();
@@ -2417,14 +2028,8 @@
         renderCardUnit(id, card, isHidden) {
             let el = document.getElementById(id);
             if (!el) return;
-            if (isHidden || !card) {
-                el.className = `game-card card-hidden ${id}`;
-                el.textContent = "";
-            } else {
-                let colorClass = (card.color === 'black') ? 'card-black' : 'card-red';
-                el.className = `game-card ${colorClass} ${id}`;
-                el.textContent = card.rank;
-            }
+            if (isHidden || !card) { el.className = `game-card card-hidden ${id}`; el.textContent = ""; }
+            else { el.className = `game-card ${card.color === 'black' ? 'card-black' : 'card-red'} ${id}`; el.textContent = card.rank; }
         }
         renderFoulHistory() {
             let c = document.getElementById('foul-grid-container');
@@ -2441,25 +2046,20 @@
             let p = document.getElementById('hand-grid');
             if (!p) return;
             let currentHand = this.handsData[this.myTeam];
-            let teamLabel = `J>A ≫ A>K>Q>J (同値F)`;
-            let html = `<div class="effect-guide">${teamLabel}</div><div class="hand-cards-grid">`;
+            let html = `<div class="effect-guide">J>A ≫ A>K>Q>J (同値F)</div><div class="hand-cards-grid">`;
             currentHand.forEach((cd, idx) => {
-                if (cd.used && this.selectedCardIndex !== idx) {
-                    html += `<div class="card-empty-slot"></div>`;
-                } else {
+                if (cd.used && this.selectedCardIndex !== idx) html += `<div class="card-empty-slot"></div>`;
+                else {
                     let cardCls = (cd.color === 'black') ? 'card-black' : 'card-red';
-                    let isSelected = (this.selectedCardIndex === idx);
-                    let extraStyle = isSelected ? 'border: 2px solid #FFD700; transform: translateY(-2px);' : '';
+                    let extraStyle = (this.selectedCardIndex === idx) ? 'border: 2px solid #FFD700; transform: translateY(-2px);' : '';
                     html += `<div class="game-card ${cardCls}" style="${extraStyle}" onclick="gameLoop.selectCard(${idx})">${cd.rank}</div>`;
                 }
             });
             html += `</div>`;
             if (this.gameMode === 'CPU') {
-                if (!this.isTeamLocked) {
-                    html += `<div class="team-logo-changer" onclick="gameLoop.toggleTeamChangeMode()">REDS ⇄ BLACKS (チェンジャー)</div>`;
-                } else {
-                    html += `<div class="team-logo-changer locked">操作チーム固定：${this.myTeam}</div>`;
-                }
+                html += !this.isTeamLocked
+                    ? `<div class="team-logo-changer" onclick="gameLoop.toggleTeamChangeMode()">REDS ⇄ BLACKS (チェンジャー)</div>`
+                    : `<div class="team-logo-changer locked">操作チーム固定：${this.myTeam}</div>`;
             }
             p.innerHTML = html;
         }
